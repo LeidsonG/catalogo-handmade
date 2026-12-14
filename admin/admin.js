@@ -447,7 +447,7 @@ function itemHtml(p, arrastavel) {
       ${arrastavel ? '<span class="item-drag" title="Arraste para reordenar">⋮⋮</span>' : ''}
       ${inativo ? '<span class="item-badge">Inativo</span>' : ''}
       <div class="item-foto">
-        ${p.foto ? `<img src="${p.foto}?v=${versaoFotos}" alt="">` : '<span style="color:#aaa;font-size:11px">sem foto</span>'}
+        ${p.foto ? `<img src="${urlFoto(p)}" alt="">` : '<span style="color:#aaa;font-size:11px">sem foto</span>'}
         ${p.foto ? `<button type="button" class="item-lupa" data-ampliar="${p.id}" title="Ver foto grande" aria-label="Ver foto grande">${ICONE_LUPA}</button>` : ''}
       </div>
       <div class="item-linha-codigo">
@@ -498,7 +498,7 @@ function ampliarFoto(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p || !p.foto) return;
   fotoAmpliadaId = id;
-  fotoGrande.src = `${p.foto}?v=${versaoFotos}`;
+  fotoGrande.src = urlFoto(p);
   fotoGrande.alt = p.nome || p.codigo;
   const ids = idsComFotoNaTela();
   const pos = ids.indexOf(id);
@@ -670,6 +670,15 @@ arquivoFoto.addEventListener('change', async (e) => {
     const { caminho } = await uploadArquivo(file, 'foto', codigo);
     formProduto.elements.foto.value = caminho;
     previewFoto.innerHTML = `<img src="${caminho}?t=${Date.now()}">`;
+    // O arquivo no disco já foi trocado (mesmo antes de salvar). Num cinto
+    // existente, o card passa a mostrar a foto nova já, mesmo se a edição for
+    // cancelada; num cadastro novo, o carimbo é dado ao salvar.
+    fotoEnviadaNoForm = true;
+    const idEditando = formProduto.elements.id.value;
+    if (idEditando) {
+      versaoFotoProduto.set(idEditando, Date.now());
+      renderProdutos();
+    }
   } catch (err) {
     mostrarToast('Erro no upload da foto', 'erro');
   }
@@ -791,9 +800,26 @@ formProduto.addEventListener('submit', async (e) => {
     // Num cadastro novo mantém a categoria e já sugere o próximo código, para
     // cadastrar vários em sequência; numa edição volta para onde estava o card.
     mostrarToast(id ? 'Produto atualizado' : 'Produto cadastrado', 'sucesso');
-    versaoFotos = Date.now();
+    const salvo = await resposta.json().catch(() => null);
+    const trocouFoto = fotoEnviadaNoForm;
     limparForm();
-    await carregar();
+    if (salvo && salvo.id) {
+      // Atualiza só este cinto, com o registro exatamente como o servidor
+      // gravou. As outras fotos mantêm o mesmo endereço e saem do cache, sem
+      // piscar; só a deste ganha carimbo novo, e só se a foto foi trocada.
+      const idx = produtos.findIndex((p) => p.id === salvo.id);
+      if (idx >= 0) produtos[idx] = salvo;
+      else produtos.push(salvo);
+      // Cinto existente já ganhou carimbo no envio da foto; aqui só o novo.
+      if (trocouFoto && !id) versaoFotoProduto.set(salvo.id, Date.now());
+      popularSelectsCategoria(); // contadores por categoria (cadastro novo)
+      renderProdutos();
+      atualizarEstadoForm();
+    } else {
+      // Resposta inesperada: recarrega tudo do servidor, como antes.
+      versaoFotos = Date.now();
+      await carregar();
+    }
     if (id) {
       if (scrollAntesDeEditar !== null) window.scrollTo({ top: scrollAntesDeEditar, behavior: 'smooth' });
     } else {
@@ -956,10 +982,20 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty('--altura-topo', `${topo.offsetHeight}px`);
 }).observe(topo);
 
-// Carimbo anexado às URLs das fotos na lista: muda a cada salvamento para o
-// navegador não mostrar a foto antiga do cache quando o arquivo é substituído
-// com o mesmo nome (ex.: CM-001.png). Era isso que o reload completo garantia.
+// Carimbo anexado às URLs das fotos: quando muda, o navegador baixa a foto de
+// novo em vez de mostrar a antiga do cache — necessário porque a foto nova é
+// salva com o mesmo nome (ex.: CM-001.webp). Há dois níveis:
+// - versaoFotos: vale para todas; muda quando muitas fotos podem ter mudado
+//   (sincronização, importação de pasta).
+// - versaoFotoProduto: só de um cinto; muda quando a foto dele é trocada no
+//   formulário. Assim salvar um cinto não faz as outras fotos piscarem.
 let versaoFotos = Date.now();
+const versaoFotoProduto = new Map();
+let fotoEnviadaNoForm = false;
+
+function urlFoto(p) {
+  return `${p.foto}?v=${Math.max(versaoFotos, versaoFotoProduto.get(p.id) || 0)}`;
+}
 
 // A descrição cresce até mostrar o texto inteiro, sem barra de rolagem nem
 // alça de redimensionar. Valor trocado por código (editar, duplicar, limpar)
@@ -974,6 +1010,7 @@ campoDescricao.addEventListener('input', ajustarAlturaDescricao);
 
 function limparForm() {
   formProduto.reset();
+  fotoEnviadaNoForm = false;
   ajustarAlturaDescricao();
   formProduto.elements.id.value = '';
   formProduto.elements.foto.value = '';
@@ -1043,7 +1080,7 @@ function editar(id) {
   formProduto.elements.preco.value = p.preco;
   formProduto.elements.nomeCor.value = p.nomeCor;
   formProduto.elements.foto.value = p.foto;
-  previewFoto.innerHTML = p.foto ? `<img src="${p.foto}">` : '';
+  previewFoto.innerHTML = p.foto ? `<img src="${urlFoto(p)}">` : '';
   inputCor1.value = p.cor1 || '#3b2416';
   usarCor2.checked = !!p.cor2;
   inputCor2.value = p.cor2 || '#caa472';
