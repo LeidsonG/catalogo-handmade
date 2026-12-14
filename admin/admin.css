@@ -909,6 +909,52 @@ html, body {
   margin-left: 8px;
 }
 
+/* ---------- Pendências (falta preço/nome/cor/foto) ---------- */
+.item-pendencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pendencia {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #fbe9d0;
+  color: #9a5a12;
+  border: 1px solid #efc58f;
+}
+
+.filtro-pendentes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--cor-suave);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.pendentes-qtd {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-linha);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.filtro-pendentes.tem-pendentes .pendentes-qtd {
+  background: #fbe9d0;
+  border-color: #efc58f;
+  color: #9a5a12;
+}
+
 .item-linha-codigo {
   display: flex;
   justify-content: space-between;

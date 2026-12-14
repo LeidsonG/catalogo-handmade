@@ -19,6 +19,10 @@ const contador = $('#contador');
 
 let filtroCategoria = '';
 let filtroTexto = '';
+let filtroPendentes = false;
+const checkPendentes = $('#filtro-pendentes');
+const qtdPendentes = $('#pendentes-qtd');
+const labelPendentes = checkPendentes.closest('label');
 const tituloForm = $('#titulo-form');
 const btnSalvar = $('#btn-salvar');
 const btnLimpar = $('#btn-limpar');
@@ -218,6 +222,11 @@ filtroCategoriaLista.addEventListener('change', () => {
   renderProdutos();
 });
 
+checkPendentes.addEventListener('change', () => {
+  filtroPendentes = checkPendentes.checked;
+  renderProdutos();
+});
+
 function aplicarBusca() {
   filtroTexto = buscaProduto.value;
   renderProdutos();
@@ -309,17 +318,27 @@ function renderProdutos() {
     : categorias;
   const mostrarSemCategoria = !filtroCategoria && semCategoria.length;
 
+  const passaFiltros = (p) =>
+    (!q || p.nome.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q))
+    && (!filtroPendentes || pendencias(p).length > 0);
+
+  const totalPendentes = produtos.filter((p) => pendencias(p).length > 0).length;
+  qtdPendentes.textContent = totalPendentes;
+  labelPendentes.classList.toggle('tem-pendentes', totalPendentes > 0);
+
   let totalVisiveis = 0;
   let html = '';
-  // Arrastar para reordenar só faz sentido sem busca por texto: com filtro a
-  // lista exibida é parcial e mover um card seria ambíguo.
-  const arrastavel = !q;
+  // Arrastar para reordenar só faz sentido sem busca por texto nem filtro de
+  // pendentes: a lista exibida é parcial e mover um card seria ambíguo.
+  const listaParcial = !!q || filtroPendentes;
+  const arrastavel = !listaParcial;
   for (const cat of categoriasFiltradas) {
     const todosDaCategoria = (porCategoria.get(cat.id) || [])
       .slice()
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
-    const itens = todosDaCategoria
-      .filter((p) => !q || p.nome.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q));
+    const itens = todosDaCategoria.filter(passaFiltros);
+    // No filtro de pendentes, categoria sem nada pendente nem aparece.
+    if (filtroPendentes && !itens.length) continue;
     totalVisiveis += itens.length;
     const todosAtivos = todosDaCategoria.length > 0 && todosDaCategoria.every((p) => p.ativo !== false);
     const btnBulk = todosDaCategoria.length
@@ -327,7 +346,7 @@ function renderProdutos() {
       : '';
     // Renumerar só faz sentido com prefixo, com produtos e sem busca/filtro de
     // texto (a renumeração segue a ordem real, não a lista parcial exibida).
-    const btnRenumerar = (cat.prefixoCodigo && todosDaCategoria.length && !q)
+    const btnRenumerar = (cat.prefixoCodigo && todosDaCategoria.length && !listaParcial)
       ? `<button class="botao botao-fantasma grupo-btn-renumerar" data-renumerar-catid="${cat.id}">Renumerar números</button>`
       : '';
     html += `
@@ -348,7 +367,7 @@ function renderProdutos() {
     const itensSemCat = semCategoria
       .slice()
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0))
-      .filter((p) => !q || p.nome.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q));
+      .filter(passaFiltros);
     totalVisiveis += itensSemCat.length;
     if (itensSemCat.length) {
       html += `
@@ -364,9 +383,14 @@ function renderProdutos() {
     }
   }
   if (!html) {
-    html = `<div class="vazio">${q ? 'Nenhum produto encontrado para "' + q + '".' : 'Nenhum produto nessa categoria.'}</div>`;
+    const msg = filtroPendentes && !q
+      ? 'Nenhum cinto pendente. Tudo completo para o PDF.'
+      : q ? `Nenhum produto encontrado para "${esc(q)}".` : 'Nenhum produto nessa categoria.';
+    html = `<div class="vazio">${msg}</div>`;
   }
-  contador.textContent = `${totalVisiveis} produto${totalVisiveis === 1 ? '' : 's'}${q ? ` encontrado${totalVisiveis === 1 ? '' : 's'}` : ''}`;
+  const plural = totalVisiveis === 1 ? '' : 's';
+  contador.textContent = `${totalVisiveis} produto${plural}`
+    + (filtroPendentes ? ` pendente${plural}` : q ? ` encontrado${plural}` : '');
   grupos.innerHTML = html;
   grupos.querySelectorAll('[data-editar]').forEach((el) => {
     el.addEventListener('click', () => editar(el.dataset.editar));
@@ -401,9 +425,23 @@ function atualizarDestaqueEdicao() {
   });
 }
 
+// O que falta num cinto para ele sair completo no PDF. Inativo não entra no
+// PDF, então não tem pendência. "Sem cor" cobre tanto o nome da cor quanto o
+// círculo de amostra (cor1) vazios.
+function pendencias(p) {
+  if (p.ativo === false) return [];
+  const faltando = [];
+  if (!(Number(p.preco) > 0)) faltando.push('Sem preço');
+  if (!String(p.nome || '').trim()) faltando.push('Sem nome');
+  if (!String(p.nomeCor || '').trim() || !p.cor1) faltando.push('Sem cor');
+  if (!p.foto) faltando.push('Sem foto');
+  return faltando;
+}
+
 function itemHtml(p, arrastavel) {
   const corStyle = fundoAmostra(p.cor1, p.cor2);
   const inativo = p.ativo === false;
+  const faltando = pendencias(p);
   return `
     <li class="item${inativo ? ' item-inativo' : ''}" data-produto-id="${p.id}"${arrastavel ? ` data-id="${p.id}"` : ''}>
       ${arrastavel ? '<span class="item-drag" title="Arraste para reordenar">⋮⋮</span>' : ''}
@@ -417,6 +455,7 @@ function itemHtml(p, arrastavel) {
         <button type="button" class="item-duplicar" data-duplicar="${p.id}" title="Novo cadastro com os dados deste cinto (menos código e foto)">${ICONE_DUPLICAR} Duplicar</button>
       </div>
       <div class="item-nome">${esc(p.nome)}</div>
+      ${faltando.length ? `<div class="item-pendencias">${faltando.map((t) => `<span class="pendencia">${t}</span>`).join('')}</div>` : ''}
       <div class="item-rodape">
         <div class="item-cor">
           <span class="item-cor-amostra" style="${corStyle}"></span>
