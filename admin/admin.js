@@ -428,14 +428,43 @@ const dlgFoto = $('#dlg-foto');
 const fotoGrande = $('#foto-grande');
 const fotoLegenda = $('#foto-legenda');
 
+const btnFotoAnterior = $('#foto-anterior');
+const btnFotoProxima = $('#foto-proxima');
+let fotoAmpliadaId = null;
+
+// Ids dos cards com foto, na ordem em que aparecem agora na lista (já com
+// busca e filtros aplicados): as setas andam pelo que o usuário está vendo.
+function idsComFotoNaTela() {
+  return [...grupos.querySelectorAll('[data-ampliar]')].map((el) => el.dataset.ampliar);
+}
+
 function ampliarFoto(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p || !p.foto) return;
+  fotoAmpliadaId = id;
   fotoGrande.src = `${p.foto}?v=${versaoFotos}`;
   fotoGrande.alt = p.nome || p.codigo;
-  fotoLegenda.innerHTML = `<strong>${esc(p.codigo)}</strong> ${esc(p.nome)}${p.nomeCor ? ` · ${esc(p.nomeCor)}` : ''}`;
+  const ids = idsComFotoNaTela();
+  const pos = ids.indexOf(id);
+  const posicao = pos >= 0 && ids.length > 1 ? ` <span class="dlg-foto-posicao">${pos + 1} / ${ids.length}</span>` : '';
+  fotoLegenda.innerHTML = `<strong>${esc(p.codigo)}</strong> ${esc(p.nome)}${p.nomeCor ? ` · ${esc(p.nomeCor)}` : ''}${posicao}`;
+  btnFotoAnterior.disabled = pos <= 0;
+  btnFotoProxima.disabled = pos < 0 || pos >= ids.length - 1;
   if (!dlgFoto.open) dlgFoto.showModal();
 }
+
+function andarFoto(passo) {
+  const ids = idsComFotoNaTela();
+  const proximo = ids[ids.indexOf(fotoAmpliadaId) + passo];
+  if (proximo) ampliarFoto(proximo);
+}
+
+btnFotoAnterior.addEventListener('click', () => andarFoto(-1));
+btnFotoProxima.addEventListener('click', () => andarFoto(1));
+dlgFoto.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); andarFoto(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); andarFoto(1); }
+});
 
 $('#foto-fechar').addEventListener('click', () => dlgFoto.close());
 // Clique no fundo escurecido (fora do quadro da foto) fecha. O alvo só é o

@@ -810,6 +810,31 @@ html, body {
 }
 .dlg-foto-legenda strong { color: var(--cor-acento); letter-spacing: 1px; margin-right: 4px; }
 
+.dlg-foto-posicao { margin-left: 10px; font-size: 11px; opacity: 0.8; }
+
+/* Setas meio para fora do quadro, centradas na altura da foto. */
+.dlg-foto-seta {
+  position: absolute;
+  top: calc(16px + min(80vh, 88vw, 1080px) / 2);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 4px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-linha);
+  background: var(--cor-papel);
+  color: var(--cor-acento);
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.dlg-foto-seta:hover:not(:disabled) { background: var(--cor-fundo); }
+.dlg-foto-seta:disabled { opacity: 0.35; cursor: default; }
+.dlg-foto-anterior { left: -24px; }
+.dlg-foto-proxima { right: -24px; }
+
 .dlg-foto-fechar {
   position: absolute;
   top: -14px;
