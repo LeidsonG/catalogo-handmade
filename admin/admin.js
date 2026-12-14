@@ -374,6 +374,9 @@ function renderProdutos() {
   grupos.querySelectorAll('[data-excluir]').forEach((el) => {
     el.addEventListener('click', () => excluir(el.dataset.excluir));
   });
+  grupos.querySelectorAll('[data-duplicar]').forEach((el) => {
+    el.addEventListener('click', () => duplicar(el.dataset.duplicar));
+  });
   grupos.querySelectorAll('[data-ampliar]').forEach((el) => {
     el.addEventListener('click', () => ampliarFoto(el.dataset.ampliar));
   });
@@ -387,20 +390,32 @@ function renderProdutos() {
     el.addEventListener('click', () => renumerarCategoria(el.dataset.renumerarCatid));
   });
   ativarDragProdutos();
+  atualizarDestaqueEdicao();
+}
+
+// Marca na lista o card do produto que está aberto no formulário.
+function atualizarDestaqueEdicao() {
+  const id = formProduto.elements.id.value;
+  grupos.querySelectorAll('.item[data-produto-id]').forEach((el) => {
+    el.classList.toggle('item-editando', !!id && el.dataset.produtoId === id);
+  });
 }
 
 function itemHtml(p, arrastavel) {
   const corStyle = fundoAmostra(p.cor1, p.cor2);
   const inativo = p.ativo === false;
   return `
-    <li class="item${inativo ? ' item-inativo' : ''}"${arrastavel ? ` data-id="${p.id}"` : ''}>
+    <li class="item${inativo ? ' item-inativo' : ''}" data-produto-id="${p.id}"${arrastavel ? ` data-id="${p.id}"` : ''}>
       ${arrastavel ? '<span class="item-drag" title="Arraste para reordenar">⋮⋮</span>' : ''}
       ${inativo ? '<span class="item-badge">Inativo</span>' : ''}
       <div class="item-foto">
         ${p.foto ? `<img src="${p.foto}?v=${versaoFotos}" alt="">` : '<span style="color:#aaa;font-size:11px">sem foto</span>'}
         ${p.foto ? `<button type="button" class="item-lupa" data-ampliar="${p.id}" title="Ver foto grande" aria-label="Ver foto grande">${ICONE_LUPA}</button>` : ''}
       </div>
-      <div class="item-codigo">${esc(p.codigo)}</div>
+      <div class="item-linha-codigo">
+        <div class="item-codigo">${esc(p.codigo)}</div>
+        <button type="button" class="item-duplicar" data-duplicar="${p.id}" title="Novo cadastro com os dados deste cinto (menos código e foto)">${ICONE_DUPLICAR} Duplicar</button>
+      </div>
       <div class="item-nome">${esc(p.nome)}</div>
       <div class="item-rodape">
         <div class="item-cor">
@@ -421,6 +436,8 @@ function itemHtml(p, arrastavel) {
 // SVG em vez do emoji 🔍: o emoji muda de desenho (ou nem aparece) conforme
 // a fonte do sistema.
 const ICONE_LUPA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+const ICONE_DUPLICAR = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
 /* ---------- Foto ampliada (lupa) ---------- */
 
@@ -848,6 +865,32 @@ function limparForm() {
   atualizarPreviewCor();
   tituloForm.textContent = 'Novo produto';
   btnSalvar.textContent = 'Adicionar produto';
+  atualizarDestaqueEdicao();
+}
+
+// Abre um cadastro NOVO já preenchido com os dados de outro cinto, para as
+// variações do mesmo modelo (outra cor, outro detalhe). Código e foto ficam de
+// fora: o código é o próximo livre da categoria e a foto é salva com o nome do
+// código, então cada cinto precisa da sua.
+function duplicar(id) {
+  const p = produtos.find((x) => x.id === id);
+  if (!p) return;
+  limparForm();
+  selectCategoriaProduto.value = p.categoriaId || '';
+  atualizarPrefixoCodigo(p.categoriaId || '');
+  formProduto.elements.nome.value = p.nome || '';
+  formProduto.elements.descricao.value = p.descricao || '';
+  formProduto.elements.preco.value = p.preco || '';
+  formProduto.elements.nomeCor.value = p.nomeCor || '';
+  inputCor1.value = p.cor1 || '#3b2416';
+  usarCor2.checked = !!p.cor2;
+  inputCor2.value = p.cor2 || '#caa472';
+  cor2Wrap.hidden = !p.cor2;
+  atualizarPreviewCor();
+  atualizarEstadoForm();
+  tituloForm.textContent = `Novo produto (cópia de ${p.codigo})`;
+  mostrarFormProduto();
+  sugerirCodigo();
 }
 
 function editar(id) {
@@ -874,6 +917,7 @@ function editar(id) {
   atualizarEstadoForm();
   tituloForm.textContent = `Editando: ${p.nome || p.codigo}`;
   btnSalvar.textContent = 'Salvar alterações';
+  atualizarDestaqueEdicao();
   mostrarFormProduto();
 }
 

@@ -909,6 +909,29 @@ html, body {
   margin-left: 8px;
 }
 
+.item-linha-codigo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-duplicar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  margin-right: -6px;
+  border: none;
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-suave);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.item-duplicar:hover { background: var(--cor-papel); color: var(--cor-acento); }
+
 .item-acoes {
   display: flex;
   justify-content: flex-end;
@@ -955,6 +978,14 @@ html, body {
   text-transform: uppercase;
   padding: 2px 8px;
   border-radius: 10px;
+}
+
+/* Card aberto no formulário (Editar). */
+.item.item-editando {
+  border-color: var(--cor-acento);
+  border-style: solid;
+  box-shadow: 0 0 0 2px var(--cor-acento);
+  background: #f6eee6;
 }
 
 .item.arrastando {
