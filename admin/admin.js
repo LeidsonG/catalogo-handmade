@@ -859,9 +859,83 @@ async function sugerirCodigo() {
   } catch {}
 }
 
-btnLimpar.addEventListener('click', () => {
+btnLimpar.addEventListener('click', cancelarForm);
+
+function cancelarForm() {
+  if (!podeDescartarForm()) return;
   limparForm();
   scrollAntesDeEditar = null;
+}
+
+/* ---------- Alterações não salvas + atalhos ---------- */
+
+// Valores do formulário no mesmo formato em que o submit os salva.
+function valoresForm() {
+  return {
+    categoriaId: formProduto.elements.categoriaId.value,
+    codigo: prefixoAtual + formProduto.elements.codigo.value,
+    nome: formProduto.elements.nome.value,
+    descricao: formProduto.elements.descricao.value,
+    preco: Number(formProduto.elements.preco.value) || 0,
+    nomeCor: formProduto.elements.nomeCor.value,
+    foto: formProduto.elements.foto.value,
+    cor1: inputCor1.value.toLowerCase(),
+    cor2: usarCor2.checked ? inputCor2.value.toLowerCase() : '',
+  };
+}
+
+function formAlterado() {
+  const atual = valoresForm();
+  const id = formProduto.elements.id.value;
+  if (id) {
+    const p = produtos.find((x) => x.id === id);
+    if (!p) return false;
+    // Mesmos padrões que editar() usa ao preencher o formulário.
+    const salvo = {
+      categoriaId: p.categoriaId || '',
+      codigo: p.codigo,
+      nome: p.nome || '',
+      descricao: (p.descricao || '').replace(/\r\n/g, '\n'),
+      preco: Number(p.preco) || 0,
+      nomeCor: p.nomeCor || '',
+      foto: p.foto || '',
+      cor1: (p.cor1 || '#3b2416').toLowerCase(),
+      cor2: (p.cor2 || '').toLowerCase(),
+    };
+    return Object.keys(salvo).some((k) => salvo[k] !== atual[k]);
+  }
+  // Cadastro novo: categoria e código são sugeridos pelo sistema e as cores têm
+  // valor padrão, então só conta o que a pessoa digitou ou enviou.
+  return !!(atual.nome.trim() || atual.descricao.trim() || atual.preco || atual.nomeCor.trim() || atual.foto);
+}
+
+function podeDescartarForm() {
+  if (!formAlterado()) return true;
+  return confirm('O produto no formulário tem alterações que não foram salvas.\n\nDescartar as alterações?');
+}
+
+// Fechar a janela ou recarregar a página com o formulário alterado.
+window.addEventListener('beforeunload', (e) => {
+  if (formAlterado()) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// Ctrl+S salva o produto; Esc cancela a edição. Com uma janela (dialog) aberta
+// os atalhos ficam com ela — Esc fecha a janela, não o formulário.
+document.addEventListener('keydown', (e) => {
+  const dialogoAberto = !!document.querySelector('dialog[open]');
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault(); // não abre o "Salvar página" do navegador
+    if (!dialogoAberto && !btnSalvar.disabled) formProduto.requestSubmit(btnSalvar);
+    return;
+  }
+  if (e.key === 'Escape' && !dialogoAberto && e.target !== buscaProduto) {
+    if (!formProduto.elements.id.value && !formAlterado()) return;
+    e.preventDefault();
+    cancelarForm();
+  }
 });
 
 // Posição da rolagem quando o usuário clicou em "Editar" num card, para voltar
@@ -914,6 +988,7 @@ function limparForm() {
 function duplicar(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p) return;
+  if (!podeDescartarForm()) return;
   limparForm();
   selectCategoriaProduto.value = p.categoriaId || '';
   atualizarPrefixoCodigo(p.categoriaId || '');
@@ -935,6 +1010,13 @@ function duplicar(id) {
 function editar(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p) return;
+  // "Editar" no mesmo cinto que já está aberto só traz o formulário para a
+  // vista — recarregar os campos jogaria fora o que já foi digitado.
+  if (formProduto.elements.id.value === id) {
+    mostrarFormProduto();
+    return;
+  }
+  if (!podeDescartarForm()) return;
   formProduto.elements.id.value = p.id;
   formProduto.elements.categoriaId.value = p.categoriaId || '';
   atualizarPrefixoCodigo(p.categoriaId || '');
