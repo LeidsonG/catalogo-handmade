@@ -97,6 +97,25 @@ html, body {
   gap: 20px;
 }
 
+/* Na tela larga o painel da esquerda fica parado abaixo do cabeçalho e rola
+   sozinho: rolar a lista de cintos (ou clicar em Editar lá embaixo) não mexe
+   no formulário, e vice-versa. --altura-topo é medida pelo admin.js. */
+@media (min-width: 901px) {
+  .painel {
+    position: sticky;
+    top: calc(var(--altura-topo, 58px) + 16px);
+    align-self: start;
+    max-height: calc(100vh - var(--altura-topo, 58px) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* respiro para a sombra dos blocos e para a barra de rolagem */
+    padding: 2px 8px 2px 2px;
+    margin: -2px -8px -2px -2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-linha) transparent;
+  }
+}
+
 .bloco {
   background: var(--cor-papel);
   border-radius: var(--raio);

@@ -752,8 +752,22 @@ btnLimpar.addEventListener('click', () => {
 });
 
 // Posição da rolagem quando o usuário clicou em "Editar" num card, para voltar
-// até ele depois de salvar.
+// até ele depois de salvar. Só é usada na tela estreita: na larga o painel
+// rola sozinho e a página nem se mexe.
 let scrollAntesDeEditar = null;
+
+const painel = $('.painel');
+const topo = $('.topo');
+
+function painelRolaSozinho() {
+  return getComputedStyle(painel).overflowY === 'auto';
+}
+
+// O painel gruda logo abaixo do cabeçalho; a altura dele muda se os botões
+// quebrarem de linha, então é medida em vez de fixa no CSS.
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--altura-topo', `${topo.offsetHeight}px`);
+}).observe(topo);
 
 // Carimbo anexado às URLs das fotos na lista: muda a cada salvamento para o
 // navegador não mostrar a foto antiga do cache quando o arquivo é substituído
@@ -782,7 +796,6 @@ function limparForm() {
 function editar(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p) return;
-  if (scrollAntesDeEditar === null) scrollAntesDeEditar = window.scrollY;
   formProduto.elements.id.value = p.id;
   formProduto.elements.categoriaId.value = p.categoriaId || '';
   atualizarPrefixoCodigo(p.categoriaId || '');
@@ -804,7 +817,20 @@ function editar(id) {
   atualizarEstadoForm();
   tituloForm.textContent = `Editando: ${p.nome || p.codigo}`;
   btnSalvar.textContent = 'Salvar alterações';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  mostrarFormProduto();
+}
+
+// Leva o formulário de produto para a vista e pisca o bloco. Na tela larga só
+// o painel da esquerda rola (a lista fica onde está); na estreita, em que o
+// painel fica empilhado acima da lista, sobe a página e guarda a posição para
+// voltar ao card depois de salvar.
+function mostrarFormProduto() {
+  if (painelRolaSozinho()) {
+    painel.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    if (scrollAntesDeEditar === null) scrollAntesDeEditar = window.scrollY;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   const bloco = formProduto.closest('.bloco');
   setTimeout(() => {
     bloco.classList.remove('bloco-flash');
