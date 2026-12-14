@@ -1,7 +1,7 @@
 # Catálogo Handmade
 
 Sistema local em Node.js + Puppeteer para gerar catálogos PDF de cintos de couro
-artesanais (marca **Handmade — Tati**). Admin web para cadastrar produtos por
+artesanais (marca **Handmade - Tati**). Admin web para cadastrar produtos por
 categoria, fazer upload de fotos e regerar o PDF em segundos sempre que algum
 preço mudar.
 
@@ -11,31 +11,31 @@ preço mudar.
 ## Funcionalidades
 
 - **Autenticação obrigatória** (HTTP Basic Auth, senha criptografada com bcrypt).
-  Padrão inicial: `handmade` / `@Hand55` — pode ser trocada pelo admin.
+  Padrão inicial: `handmade` / `@Hand55` - pode ser trocada pelo admin.
 - **Admin web local** com CRUD de produtos e categorias
-- **Categorias com prefixo de código** — ao escolher a categoria, o próximo
+- **Categorias com prefixo de código** - ao escolher a categoria, o próximo
   código é sugerido automaticamente (`CM-001`, `CM-002`, `CM-003`...)
-- **Validação de código único** — bloqueia produtos duplicados com mensagem
+- **Validação de código único** - bloqueia produtos duplicados com mensagem
   clara e sugere o próximo código disponível
 - **Drag-and-drop** para reordenar categorias
 - **Filtro por categoria** na lista de produtos
 - **Upload de fotos** (PNG sem fundo) e recorte de cor (textura real do couro)
 - **Dois PDFs, mesmo layout (2 produtos por página)**: "PDF Catálogo" (com
-  preço) e "PDF sem preço". Compartilham 100% do template e do CSS — a única
+  preço) e "PDF sem preço". Compartilham 100% do template e do CSS - a única
   diferença é a linha de preço
-- **PDF filtrado por categoria** — gera só os produtos da categoria escolhida
+- **PDF filtrado por categoria** - gera só os produtos da categoria escolhida
 - **Logo da marca** na página de introdução (grande) e no canto de cada página
   (pequeno)
 - **Fontes country/western** (Rye + Work Sans) servidas localmente, geração
   de PDF funciona offline
 - **Script Python** para remover fundo das fotos em lote (`rembg`)
-- **IDs sequenciais e legíveis** (`p00001`, `c001`) — arquivos de imagem
+- **IDs sequenciais e legíveis** (`p00001`, `c001`) - arquivos de imagem
   nomeados pelo código do produto (`CM-001.png`)
 
 ## Pré-requisitos
 
 - **Node.js 18+** (recomendado 19+)
-- **Python 3.10+** (opcional — só para remover fundo das fotos em lote)
+- **Python 3.10+** (opcional - só para remover fundo das fotos em lote)
 
 ## Instalação
 
@@ -61,22 +61,22 @@ Abra http://localhost:3000/admin no navegador.
 
 ### Fluxo de trabalho
 
-1. **Logo da marca** — coloque `logo.svg` (ou `.png`) na pasta [assets/](assets/).
+1. **Logo da marca** - coloque `logo.svg` (ou `.png`) na pasta [assets/](assets/).
    Veja [assets/README.md](assets/README.md).
-2. **Preparar fotos** (opcional, em lote) — jogue as fotos originais com
+2. **Preparar fotos** (opcional, em lote) - jogue as fotos originais com
    fundo em [fotos-originais/](fotos-originais/) e rode:
    ```bash
    python scripts/remove-bg.py
    ```
    Isso gera os PNGs sem fundo em `uploads/produtos/sem-fundo/`.
-3. **Criar categorias** — no admin, defina cada categoria (ex: "Cintos
+3. **Criar categorias** - no admin, defina cada categoria (ex: "Cintos
    infantis masculino") e o **prefixo** (ex: `CM`).
-4. **Cadastrar produtos** — para cada cinto, escolha a categoria (o código
+4. **Cadastrar produtos** - para cada cinto, escolha a categoria (o código
    é preenchido automático: `CM-001`, `CM-002`...), preencha nome, preço,
    descrição e cor, faça upload da foto e do recorte de cor.
-5. **Editar a introdução** — bloco de Introdução no admin (marca, subtítulo,
+5. **Editar a introdução** - bloco de Introdução no admin (marca, subtítulo,
    texto, ano, Instagram, WhatsApp).
-6. **Gerar PDF** — no topo do admin, escolha a categoria e clique em
+6. **Gerar PDF** - no topo do admin, escolha a categoria e clique em
    "PDF Catálogo" (com preço) ou "PDF sem preço". O PDF abre numa aba nova
    e fica salvo em [output/](output/) com o nome
    `catalogo-<categoria>-layout<N>-<timestamp>.pdf`.
@@ -114,7 +114,7 @@ qualidade visível, use o **PDF24**:
 Os cadastros (`data/produtos.json`, `categorias.json`, `intro.json`) e a pasta
 `uploads/` inteira **não ficam na `main`**: ficam na branch **`dados`** do
 GitHub e são sincronizados pelo botão **🔄 Sincronizar** do admin (e
-automaticamente ao abrir o admin). O app fala direto com a API do GitHub — não
+automaticamente ao abrir o admin). O app fala direto com a API do GitHub - não
 precisa de Git instalado.
 
 - **Configuração:** em cada máquina, "Configurar sincronização" → colar um
@@ -160,7 +160,7 @@ CatalogoHandmade/
 com o `.manifesto.json` e baixa só os arquivos de código que mudaram, depois
 reinicia sozinho. Se `dependencies` do `package.json` mudar, a atualização não
 é aplicada e o app avisa que precisa de um zip novo. Por isso **tudo o que vai
-para a `main` chega na máquina da cliente** — valide antes na `staging`.
+para a `main` chega na máquina da cliente** - valide antes na `staging`.
 
 Guia para quem usa o app: [GUIA.md](GUIA.md).
 
@@ -189,7 +189,7 @@ estão marcados com comentários para você achar rápido. Os mais úteis:
 > Os dois PDFs ("Catálogo" e "sem preço") usam o **mesmo** `.pagina-layout-2`,
 > então qualquer ajuste de CSS afeta os dois automaticamente.
 
-> Mudou só o CSS? **Não precisa reiniciar o servidor** — clique "Gerar PDF"
+> Mudou só o CSS? **Não precisa reiniciar o servidor** - clique "Gerar PDF"
 > de novo. Mudou `server.js`? Precisa reiniciar.
 
 ## Estrutura de pastas
@@ -221,7 +221,7 @@ catalogo-handmade/
 ├── test/                      Testes (npm test)
 ├── templates/                 HTML/CSS do PDF (pdf.css, intro.html, layout-2.html)
 │   └── _backup/               Layout-1 desativado (html+css+README de reativação)
-├── data/                      (gitignorado — sincronizado pela branch `dados`)
+├── data/                      (gitignorado - sincronizado pela branch `dados`)
 │   ├── produtos.json          Banco de produtos
 │   ├── categorias.json        Banco de categorias
 │   ├── intro.json             Texto da página de introdução
@@ -231,7 +231,7 @@ catalogo-handmade/
 ├── assets/
 │   ├── logo.svg               Logo da marca (você adiciona)
 │   └── fonts/                 Fontes baixadas localmente (npm run baixar-fontes)
-├── uploads/                   (gitignorado — sincronizado pela branch `dados`)
+├── uploads/                   (gitignorado - sincronizado pela branch `dados`)
 │   ├── produtos/              Fotos dos cintos (PNG/WebP sem fundo)
 │   └── background/            Fundo da página de introdução por categoria
 ├── scripts/
@@ -264,7 +264,7 @@ em plaintext). O arquivo é criado no primeiro start com os defaults:
 direito do admin. A nova senha é validada (mínimo 6 caracteres) e regravada
 hasheada.
 
-**Esqueceu a senha?** Apague `data/auth.json` e reinicie o servidor — ele
+**Esqueceu a senha?** Apague `data/auth.json` e reinicie o servidor - ele
 recria com os defaults.
 
 > O Puppeteer (renderizador do PDF) usa um **token interno** gerado a cada
@@ -300,7 +300,7 @@ O admin web é apenas um cliente da API HTTP. Você pode integrar outra ferramen
 | DELETE | `/api/categorias/:id`                    | Remove (bloqueia se houver produtos) |
 | POST   | `/api/categorias/reordenar`              | Reordena categorias |
 | GET    | `/api/categorias/:id/proximo-codigo`     | Próximo código sugerido para a categoria |
-| POST   | `/api/upload/:tipo`                      | Upload de foto (`?codigo=XXX`) — tipo `foto` ou `cor` |
+| POST   | `/api/upload/:tipo`                      | Upload de foto (`?codigo=XXX`) - tipo `foto` ou `cor` |
 | POST   | `/api/upload/importar?codigo=XXX`        | Importa a foto de um produto existente (lote) |
 | GET    | `/api/sistema`                           | Versão, status da sincronização |
 | POST   | `/api/sync`                              | Sincroniza (`resolucoes` opcional) → `ok` / `conflitos` / `config-necessaria` |

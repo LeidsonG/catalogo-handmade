@@ -5,7 +5,7 @@
  *
  * Necessário porque os dados de teste deixaram fotos com nomes antigos
  * (numéricos) apontando para produtos cujo código mudou. Para produtos novos
- * o routes/uploads.js já salva com o nome correto — este script só conserta o
+ * o routes/uploads.js já salva com o nome correto - este script só conserta o
  * acervo existente.
  *
  * É idempotente: rodar de novo quando tudo já está alinhado não faz nada.
@@ -35,7 +35,7 @@ function backup(arquivo) {
 
 function main() {
   if (!fs.existsSync(PROD_FILE)) {
-    console.log('produtos.json não existe — nada para migrar.');
+    console.log('produtos.json não existe - nada para migrar.');
     return;
   }
 
@@ -74,11 +74,11 @@ function main() {
   for (const plano of planos) {
     const { produto, antigo, novo, caminhoNovo, nomeAtual, nomeNovo } = plano;
     if (!fs.existsSync(antigo)) {
-      console.log(`  ⚠ ${produto.codigo}: arquivo não existe (${nomeAtual}) — pulado`);
+      console.log(`  ⚠ ${produto.codigo}: arquivo não existe (${nomeAtual}) - pulado`);
       continue;
     }
     if (fs.existsSync(novo)) {
-      console.log(`  ⚠ ${produto.codigo}: destino já existe (${nomeNovo}) — sobrescrevendo`);
+      console.log(`  ⚠ ${produto.codigo}: destino já existe (${nomeNovo}) - sobrescrevendo`);
       fs.unlinkSync(novo);
     }
     fs.renameSync(antigo, novo);

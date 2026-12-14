@@ -1,7 +1,7 @@
 # Fontes do PDF
 
 Baixadas automaticamente por `scripts/baixar-fontes.js`.
-Não edite à mão — rode o script de novo se precisar atualizar.
+Não edite à mão - rode o script de novo se precisar atualizar.
 
 As declarações `@font-face` correspondentes já estão em `templates/pdf.css`:
 

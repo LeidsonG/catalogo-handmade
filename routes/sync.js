@@ -38,7 +38,7 @@ function opcoesRepo() {
 function mensagemErro(err) {
   if (err.codigo === 'TOKEN_INVALIDO') return 'O token do GitHub é inválido ou expirou. Configure um novo em "Configurar sincronização".';
   if (err.codigo === 'SEM_PERMISSAO') return 'O token não tem permissão neste repositório. Ele precisa de acesso "Contents: Read and write".';
-  if (err.codigo === 'SEM_REDE') return 'Sem conexão com a internet. Os cadastros continuam salvos aqui — sincronize mais tarde.';
+  if (err.codigo === 'SEM_REDE') return 'Sem conexão com a internet. Os cadastros continuam salvos aqui - sincronize mais tarde.';
   return err.message || 'Erro desconhecido na sincronização.';
 }
 

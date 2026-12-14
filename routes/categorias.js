@@ -1,4 +1,4 @@
-// Rotas /api/categorias — CRUD de categorias, reordenação (drag-and-drop)
+// Rotas /api/categorias - CRUD de categorias, reordenação (drag-and-drop)
 // e sugestão do próximo código por prefixo. Bloqueia exclusão de categoria
 // que ainda tem produtos.
 
@@ -102,7 +102,7 @@ router.delete('/:id', (req, res) => comLock(() => {
   const emUso = produtos.filter((p) => p.categoriaId === req.params.id);
   if (emUso.length > 0) {
     return res.status(400).json({
-      erro: `categoria em uso por ${emUso.length} produto(s) — remova ou troque a categoria deles antes`,
+      erro: `categoria em uso por ${emUso.length} produto(s) - remova ou troque a categoria deles antes`,
     });
   }
   const data = readCategorias();

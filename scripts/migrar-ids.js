@@ -50,11 +50,11 @@ function renomear(antigo, novo) {
 
 function main() {
   if (!fs.existsSync(PROD_FILE)) {
-    console.log('produtos.json não existe — nada para migrar.');
+    console.log('produtos.json não existe - nada para migrar.');
     return;
   }
   if (!fs.existsSync(CAT_FILE)) {
-    console.log('categorias.json não existe — nada para migrar.');
+    console.log('categorias.json não existe - nada para migrar.');
     return;
   }
 
@@ -92,7 +92,7 @@ function main() {
       console.log(`  ${p.id} -> ${idNovo}  (${p.codigo} - ${p.nome})`);
       p.id = idNovo;
     } else {
-      console.log(`  ${p.id}  (${p.codigo} - ${p.nome}) — ID já ok`);
+      console.log(`  ${p.id}  (${p.codigo} - ${p.nome}) - ID já ok`);
     }
     p.ordem = i;
 

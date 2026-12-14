@@ -10,7 +10,7 @@ contribuir, veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 É uma aplicação **Node.js + Express** local, de página única no admin, que serve
 para cadastrar cintos de couro por categoria e **gerar catálogos em PDF**. Não há
-banco de dados tradicional — os dados ficam em **arquivos JSON** em `data/`. O PDF
+banco de dados tradicional - os dados ficam em **arquivos JSON** em `data/`. O PDF
 é gerado abrindo um HTML no **Chrome headless** (via Puppeteer) e "imprimindo"
 para PDF.
 
@@ -22,14 +22,14 @@ Navegador (admin)  ──HTTP/JSON──>  Express (server.js + routes/)  ──
 
 Camadas, da borda para o núcleo:
 
-1. **`admin/`** — interface no navegador (cliente burro da API).
-2. **`routes/`** — endpoints HTTP. Validam a requisição e respondem; não contêm
+1. **`admin/`** - interface no navegador (cliente burro da API).
+2. **`routes/`** - endpoints HTTP. Validam a requisição e respondem; não contêm
    regra de negócio pesada.
-3. **`lib/`** — a lógica de verdade (acesso a dados, auth, ids, render do PDF).
-4. **`data/`** — a "fonte da verdade" em JSON.
+3. **`lib/`** - a lógica de verdade (acesso a dados, auth, ids, render do PDF).
+4. **`data/`** - a "fonte da verdade" em JSON.
 
 > **Regra que mantém isso saudável:** `routes/` fala HTTP, `lib/` resolve a
-> lógica. Uma rota nunca deve escrever em arquivo direto — chama as funções de
+> lógica. Uma rota nunca deve escrever em arquivo direto - chama as funções de
 > [lib/dados.js](lib/dados.js), que fazem backup automático e serializam as
 > escritas.
 
@@ -41,9 +41,9 @@ Camadas, da borda para o núcleo:
 Entry point. Cria as pastas de upload/output se não existirem, aplica o
 middleware de autenticação (tudo é protegido), registra os diretórios estáticos
 (`/admin`, `/uploads`, `/templates`, `/assets`, `/output`) e monta cada router de
-`routes/` sob seu prefixo. É só "fiação" — sem regra de negócio.
+`routes/` sob seu prefixo. É só "fiação" - sem regra de negócio.
 
-### `lib/` — lógica de negócio (sem Express)
+### `lib/` - lógica de negócio (sem Express)
 O núcleo reutilizável. Cada arquivo tem uma responsabilidade:
 
 | Arquivo | O que faz |
@@ -54,7 +54,7 @@ O núcleo reutilizável. Cada arquivo tem uma responsabilidade:
 | `render.js`    | Monta o **HTML do PDF** (intro + páginas de produto) a partir dos templates. A flag `semPreco` decide se a linha de preço aparece. |
 | `validacao.js` | Whitelists de campos editáveis por entidade (evita que o cliente grave campos arbitrários). |
 
-### `routes/` — endpoints HTTP
+### `routes/` - endpoints HTTP
 Um arquivo por área. São finos: validam entrada, chamam `lib/`, devolvem JSON.
 
 | Arquivo | Prefixo | Responsabilidade |
@@ -66,7 +66,7 @@ Um arquivo por área. São finos: validam entrada, chamam `lib/`, devolvem JSON.
 | `auth.js`       | `/api/auth`       | Usuário logado e troca de senha. |
 | `pdf.js`        | `/render`, `/api/gerar-pdf` | Gera o HTML e o PDF (Puppeteer). |
 
-### `admin/` — frontend
+### `admin/` - frontend
 Painel web em **HTML/CSS/JS puro**, sem framework. É um cliente da API.
 
 | Arquivo | O que é |
@@ -75,20 +75,20 @@ Painel web em **HTML/CSS/JS puro**, sem framework. É um cliente da API.
 | `admin.js`   | Toda a lógica: fetch da API, CRUD, filtros, drag-and-drop, uploads, disparo do PDF. |
 | `admin.css`  | Tema do painel. **Não** afeta o PDF. |
 
-### `templates/` — aparência do PDF
+### `templates/` - aparência do PDF
 O que vira o catálogo impresso.
 
 | Arquivo | O que é |
 |---|---|
 | `intro.html`   | Página de capa/introdução. |
-| `layout-2.html`| Página com 2 produtos. É o **único** layout ativo — serve tanto o "PDF Catálogo" (com preço) quanto o "PDF sem preço". |
+| `layout-2.html`| Página com 2 produtos. É o **único** layout ativo - serve tanto o "PDF Catálogo" (com preço) quanto o "PDF sem preço". |
 | `pdf.css`      | **Todo** o visual do PDF. Editar aqui muda os dois PDFs de uma vez. |
 | `_backup/`     | Layout-1 (1 por página) **desativado**: html + css + README de reativação. |
 
 > Os dois PDFs compartilham 100% do template e do CSS; a única diferença é a
 > flag `semPreco` em `render.js`. **Não duplique CSS por causa do preço.**
 
-### `data/` — "banco de dados" em JSON
+### `data/` - "banco de dados" em JSON
 A fonte da verdade. Editado pela API (nunca à mão, idealmente).
 
 | Arquivo | Conteúdo |
@@ -99,7 +99,7 @@ A fonte da verdade. Editado pela API (nunca à mão, idealmente).
 | `auth.json`       | Credenciais do admin (hash bcrypt). **Gitignorado.** |
 | `*.bak`           | Backup automático da última escrita. **Gitignorado.** |
 
-### `uploads/` — arquivos enviados pelo usuário
+### `uploads/` - arquivos enviados pelo usuário
 Imagens servidas em `/uploads/...`. Nomeadas pelo código do produto.
 
 | Subpasta | Conteúdo |
@@ -108,11 +108,11 @@ Imagens servidas em `/uploads/...`. Nomeadas pelo código do produto.
 | `produtos/sem-fundo/`  | Saída em lote do `scripts/remove-bg.py` (acervo de trabalho). |
 | `cores/`               | Recortes de textura usados no círculo de cor. |
 
-### `assets/` — recursos da marca
+### `assets/` - recursos da marca
 `logo.svg`/`.png` (logo que aparece no PDF) e `fonts/` (Rye + Work Sans locais,
 baixadas por `npm run baixar-fontes` para o PDF funcionar offline).
 
-### `scripts/` — utilitários one-shot
+### `scripts/` - utilitários one-shot
 Rodados à mão, não fazem parte do servidor.
 
 | Arquivo | O que faz |
@@ -122,16 +122,16 @@ Rodados à mão, não fazem parte do servidor.
 | `migrar-ids.js`    | Migração one-shot de IDs antigos para o formato sequencial. |
 | `requirements.txt` | Dependências Python do `remove-bg.py`. |
 
-### `output/` — PDFs gerados
+### `output/` - PDFs gerados
 Destino dos PDFs (`catalogo-<categoria>-layout<N>-<timestamp>.pdf`). Servido em
 `/output/...`. **Gitignorado.**
 
 ### Outros arquivos da raiz
-- `package.json` — dependências e scripts npm.
-- `README.md` — visão de produto e instruções de uso.
-- `CONTRIBUTING.md` — como rodar e contribuir.
-- `ARQUITETURA.md` — este documento.
-- `Modelos .af/` — arquivo de edição das fotos (Affinity). Material de trabalho.
+- `package.json` - dependências e scripts npm.
+- `README.md` - visão de produto e instruções de uso.
+- `CONTRIBUTING.md` - como rodar e contribuir.
+- `ARQUITETURA.md` - este documento.
+- `Modelos .af/` - arquivo de edição das fotos (Affinity). Material de trabalho.
 
 ---
 
@@ -148,7 +148,7 @@ Destino dos PDFs (`catalogo-<categoria>-layout<N>-<timestamp>.pdf`). Servido em
 ### Gerar um PDF
 1. Admin chama `POST /api/gerar-pdf` com `{ layout, categoriaId }`.
 2. O servidor sobe um **Chrome headless** (Puppeteer) e abre
-   `http://localhost:PORTA/render/<layout>?categoria=<id>` — passando o **token
+   `http://localhost:PORTA/render/<layout>?categoria=<id>` - passando o **token
    interno** no header para driblar a autenticação.
 3. `render.js` monta o HTML (intro + páginas) usando `templates/` e os dados de
    `data/`. O `layout='3'` ativa `semPreco`.
@@ -158,13 +158,13 @@ Destino dos PDFs (`catalogo-<categoria>-layout<N>-<timestamp>.pdf`). Servido em
 
 ## Decisões de arquitetura (por que assim?)
 
-- **JSON em vez de banco** — o volume é pequeno (dezenas de produtos) e o uso é
+- **JSON em vez de banco** - o volume é pequeno (dezenas de produtos) e o uso é
   local/single-user. Um banco seria peso morto. O risco (corrupção em escrita
   concorrente) é mitigado pelo mutex + backup em `lib/dados.js`.
-- **Separação `lib/` × `routes/`** — permite testar/reusar a lógica sem subir o
+- **Separação `lib/` × `routes/`** - permite testar/reusar a lógica sem subir o
   Express e mantém as rotas legíveis.
-- **Token interno para o Puppeteer** — como tudo é autenticado, o Chrome headless
+- **Token interno para o Puppeteer** - como tudo é autenticado, o Chrome headless
   precisaria de senha para acessar `/render` e `/uploads`. O token, gerado a cada
   start e nunca exposto, resolve isso sem afrouxar a segurança externa.
-- **HTML→PDF via Chrome** — reaproveita CSS conhecido para layout de impressão,
+- **HTML→PDF via Chrome** - reaproveita CSS conhecido para layout de impressão,
   em vez de uma lib de PDF de baixo nível. Editar o catálogo é editar CSS.

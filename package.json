@@ -2,7 +2,7 @@
   "name": "catalogo-handmade",
   "version": "1.0.0",
   "private": true,
-  "description": "Sistema de catálogo PDF para cintos de couro artesanais — marca Handmade — Tati",
+  "description": "Sistema de catálogo PDF para cintos de couro artesanais - marca Handmade - Tati",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

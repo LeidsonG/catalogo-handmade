@@ -46,7 +46,7 @@ async function main() {
   // português. Filtramos pelo unicode-range que inclui U+0000-00FF.
   const blocos = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)];
   if (!blocos.length) {
-    console.error('Nenhum @font-face encontrado no CSS — verifique a URL.');
+    console.error('Nenhum @font-face encontrado no CSS - verifique a URL.');
     process.exit(1);
   }
 
@@ -84,7 +84,7 @@ async function main() {
 }`).join('\n\n');
 
   fs.writeFileSync(path.join(DESTINO, 'README.md'),
-    `# Fontes do PDF\n\nBaixadas automaticamente por \`scripts/baixar-fontes.js\`.\nNão edite à mão — rode o script de novo se precisar atualizar.\n\nAs declarações \`@font-face\` correspondentes já estão em \`templates/pdf.css\`:\n\n\`\`\`css\n${snippet}\n\`\`\`\n`);
+    `# Fontes do PDF\n\nBaixadas automaticamente por \`scripts/baixar-fontes.js\`.\nNão edite à mão - rode o script de novo se precisar atualizar.\n\nAs declarações \`@font-face\` correspondentes já estão em \`templates/pdf.css\`:\n\n\`\`\`css\n${snippet}\n\`\`\`\n`);
 
   console.log(`\nConcluído. ${declaracoes.length} arquivo(s) em ${DESTINO}`);
 }

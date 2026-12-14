@@ -1,4 +1,4 @@
-// Rotas /api/upload/importar (lote) e /api/upload/:tipo — recebe a foto do produto via multer e salva em
+// Rotas /api/upload/importar (lote) e /api/upload/:tipo - recebe a foto do produto via multer e salva em
 // uploads/produtos/ nomeada pelo código do produto. Aceita só imagens, limite
 // de 15MB. Retorna o caminho público. (As cores agora são hex, não arquivos.)
 

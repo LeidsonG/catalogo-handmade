@@ -1,4 +1,4 @@
-// Rotas /api/intro — lê e atualiza o texto da página de introdução do PDF
+// Rotas /api/intro - lê e atualiza o texto da página de introdução do PDF
 // (marca, subtítulo, texto, ano, contato). Só os campos da whitelist passam.
 
 const express = require('express');

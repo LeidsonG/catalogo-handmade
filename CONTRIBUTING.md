@@ -1,4 +1,4 @@
-# Guia de contribuição — Catálogo Handmade
+# Guia de contribuição - Catálogo Handmade
 
 Este documento ensina alguém de fora a **rodar o projeto, fazer alterações com
 segurança e enviar de volta**. Para entender o que cada parte faz, leia também
@@ -9,7 +9,7 @@ o [README.md](README.md).
 ## 1. Pré-requisitos
 
 - **Node.js 18+** (recomendado 20+)
-- **Python 3.10+** — opcional, só para o script que remove fundo das fotos
+- **Python 3.10+** - opcional, só para o script que remove fundo das fotos
 - Dependências de sistema do **Chromium** (o Puppeteer usa um Chrome headless
   para gerar o PDF). Em Debian/Ubuntu/WSL, se a geração de PDF falhar com erro
   tipo `libnss3.so: cannot open shared object file`, instale:
@@ -31,10 +31,10 @@ npm install
 npm start          # sobe em http://localhost:3000/admin
 ```
 
-- `npm run dev` — igual, mas reinicia sozinho ao salvar arquivos (`node --watch`).
+- `npm run dev` - igual, mas reinicia sozinho ao salvar arquivos (`node --watch`).
 - **Login padrão:** `handmade` / `@Hand55`. Troque pelo botão "Trocar senha"
   no admin. Esqueceu? Apague `data/auth.json` e reinicie.
-- Mudou **só CSS do PDF**? Não precisa reiniciar — é só clicar "Gerar PDF" de
+- Mudou **só CSS do PDF**? Não precisa reiniciar - é só clicar "Gerar PDF" de
   novo. Mudou `.js` do servidor? Reinicie (ou use `npm run dev`).
 
 ### Fontes offline (opcional)
@@ -56,7 +56,7 @@ Resumo (detalhe completo no [README.md](README.md#estrutura-de-pastas)):
 |---|---|
 | `server.js`  | Entry point: middleware, arquivos estáticos, monta os routers |
 | `lib/`       | Lógica de negócio (sem Express): dados, auth, ids, render, validação |
-| `routes/`    | Endpoints HTTP (uma rota por arquivo) — finos, delegam para `lib/` |
+| `routes/`    | Endpoints HTTP (uma rota por arquivo) - finos, delegam para `lib/` |
 | `admin/`     | Frontend do painel (HTML/CSS/JS puro, sem framework) |
 | `templates/` | HTML + `pdf.css` que viram o PDF; `_backup/` guarda layouts desativados |
 | `data/`      | "Banco de dados" em JSON (produtos, categorias, intro, auth) |
@@ -66,7 +66,7 @@ Resumo (detalhe completo no [README.md](README.md#estrutura-de-pastas)):
 | `output/`    | PDFs gerados (gitignorados) |
 
 **Regra de ouro:** `routes/` cuida de HTTP (validar request, responder status);
-`lib/` cuida da lógica. Não coloque `fs.writeFileSync` direto numa rota — use as
+`lib/` cuida da lógica. Não coloque `fs.writeFileSync` direto numa rota - use as
 funções de [lib/dados.js](lib/dados.js), que fazem backup e serializam escritas
 concorrentes com um mutex.
 
@@ -75,7 +75,7 @@ concorrentes com um mutex.
 "PDF Catálogo" (com preço) e "PDF sem preço" usam **o mesmo** template e CSS
 (`.pagina-layout-2`). A única diferença é a flag `semPreco` em
 [lib/render.js](lib/render.js), que omite a linha de preço. **Não duplique CSS**
-— qualquer ajuste visual deve valer para os dois.
+- qualquer ajuste visual deve valer para os dois.
 
 ---
 
@@ -83,8 +83,8 @@ concorrentes com um mutex.
 
 Duas branches permanentes:
 
-- **`main`** — produção. Só recebe merge de `staging`. **Nunca commitar direto.**
-- **`staging`** — validação. Recebe as features prontas para testar.
+- **`main`** - produção. Só recebe merge de `staging`. **Nunca commitar direto.**
+- **`staging`** - validação. Recebe as features prontas para testar.
 
 ```bash
 # começar uma feature
@@ -98,7 +98,7 @@ git push origin staging
 git checkout main && git merge staging && git push origin main
 ```
 
-- `feature/*` são de vida curta — delete após o merge.
+- `feature/*` são de vida curta - delete após o merge.
 - **Nunca** `git push --force` em `main` ou `staging`.
 
 ---
@@ -110,7 +110,7 @@ git checkout main && git merge staging && git push origin main
 ```
 <tipo>(<escopo>): <descrição curta, minúsculas, imperativo, sem ponto final>
 
-[corpo opcional — explique o PORQUÊ quando não for óbvio pelo título]
+[corpo opcional - explique o PORQUÊ quando não for óbvio pelo título]
 - detalhe 1
 - detalhe 2
 ```

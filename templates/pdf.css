@@ -1,5 +1,5 @@
   /* Fontes locais (baixadas do Google por `node scripts/baixar-fontes.js`)
-   font-display: block bloqueia o render até a fonte carregar — essencial no Puppeteer, que pode capturar antes do swap acontecer. */
+   font-display: block bloqueia o render até a fonte carregar - essencial no Puppeteer, que pode capturar antes do swap acontecer. */
 @font-face {
   font-family: 'Rye';
   font-weight: 400;
@@ -319,13 +319,13 @@ html, body {
 }
 
 /* ---------- Background atrás da foto ---------- */
-/* Camada 1 — cor sólida (variável --cor-fundo-cinto em :root).
+/* Camada 1 - cor sólida (variável --cor-fundo-cinto em :root).
    Fica sempre visível; quando a opacidade do ::before baixa, essa cor aparece. */
 .pagina-layout-2 .produto-foto-wrap {
   background-color: var(--cor-fundo-cinto);
 }
 
-/* Camada 2 — imagem desfocada sobreposta à cor sólida. */
+/* Camada 2 - imagem desfocada sobreposta à cor sólida. */
 .produto-foto-wrap::before {
   content: '';
   position: absolute;

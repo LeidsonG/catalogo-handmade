@@ -53,7 +53,7 @@ function numeroDoCodigo(codigo, prefixo) {
 
 function main() {
   if (!fs.existsSync(PROD_FILE) || !fs.existsSync(CAT_FILE)) {
-    console.log('produtos.json ou categorias.json não existe — nada a fazer.');
+    console.log('produtos.json ou categorias.json não existe - nada a fazer.');
     return;
   }
 
@@ -84,7 +84,7 @@ function main() {
   for (const [categoriaId, lista] of porCategoria) {
     const prefixo = prefixoPorCategoria.get(categoriaId);
     if (!prefixo) {
-      console.log(`  ⚠ categoria ${categoriaId} sem prefixoCodigo — pulando ${lista.length} produto(s)`);
+      console.log(`  ⚠ categoria ${categoriaId} sem prefixoCodigo - pulando ${lista.length} produto(s)`);
       continue;
     }
 
@@ -97,7 +97,7 @@ function main() {
     // Ordenar por `ordem` (estável) e atribuir sequencial a partir da base
     lista.sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
 
-    console.log(`\n  ${categoriaId} (${prefixo}) — base ${baseNum}:`);
+    console.log(`\n  ${categoriaId} (${prefixo}) - base ${baseNum}:`);
     lista.forEach((p, i) => {
       const novoNum = baseNum + i;
       const novoCodigo = `${prefixo}${String(novoNum).padStart(3, '0')}`;
@@ -126,7 +126,7 @@ function main() {
         p.foto = caminhoNovo;
       }
 
-      // Idem para corTextura (defensivo — hoje nenhum produto usa imagem de cor)
+      // Idem para corTextura (defensivo - hoje nenhum produto usa imagem de cor)
       if (p.corTextura) {
         const ext = path.extname(p.corTextura);
         const nomeNovo = `${sanitizar(novoCodigo)}-cor${ext}`;

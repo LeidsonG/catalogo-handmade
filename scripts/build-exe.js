@@ -44,7 +44,7 @@ async function main() {
   const commit = out('git', ['rev-parse', ref], { cwd: ROOT }).trim();
   const pkg = JSON.parse(out('git', ['show', `${ref}:package.json`], { cwd: ROOT }));
   const versao = pkg.version;
-  console.log(`Catálogo Handmade ${versao} — ref ${ref} (${commit.slice(0, 7)})`);
+  console.log(`Catálogo Handmade ${versao} - ref ${ref} (${commit.slice(0, 7)})`);
 
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });

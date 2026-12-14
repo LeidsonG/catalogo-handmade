@@ -2,7 +2,7 @@
 
 Coloque aqui:
 
-- **`logo.png`** (ou `.svg`) — Logo da marca. Aparece **grande** na página de introdução
+- **`logo.png`** (ou `.svg`) - Logo da marca. Aparece **grande** na página de introdução
   e **pequeno** no canto inferior direito de cada página de produto.
 
 Se o arquivo `logo.png` não existir, o catálogo é gerado normalmente sem logo

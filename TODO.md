@@ -1,4 +1,4 @@
-# Backlog — Funcionalidades a implementar
+# Backlog - Funcionalidades a implementar
 
 Lista de melhorias e features planejadas para o sistema de catálogo.
 

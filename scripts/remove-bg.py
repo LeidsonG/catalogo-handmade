@@ -7,7 +7,7 @@ Uso:
     python scripts/remove-bg.py --entrada caminho/pasta --saida outra/pasta
 
 Requer: pip install "rembg[cpu]" pillow
-(Na primeira execução baixa o modelo ~170 MB — leva alguns minutos)
+(Na primeira execução baixa o modelo ~170 MB - leva alguns minutos)
 """
 
 from __future__ import annotations

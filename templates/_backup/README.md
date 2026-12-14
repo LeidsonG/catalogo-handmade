@@ -1,4 +1,4 @@
-# Backup — Layout 1 (1 produto por página)
+# Backup - Layout 1 (1 produto por página)
 
 Este layout foi **desativado** e tirado do fluxo do gerador de PDF. Os arquivos
 aqui são a referência completa caso você queira reativá-lo no futuro.
@@ -12,14 +12,14 @@ aqui são a referência completa caso você queira reativá-lo no futuro.
 
 São 3 pontos a restaurar (foi assim que ele foi desativado):
 
-1. **CSS** — copie o conteúdo de `layout-1.css` de volta para
+1. **CSS** - copie o conteúdo de `layout-1.css` de volta para
    `templates/pdf.css` (pode colar logo antes do bloco
    `/* ---------- Layout 2 produtos por página ---------- */`).
 
-2. **Template** — copie `layout-1.html` de volta para
+2. **Template** - copie `layout-1.html` de volta para
    `templates/layout-1.html`.
 
-3. **Render** — em `lib/render.js`:
+3. **Render** - em `lib/render.js`:
    - reintroduza a função `renderProduto(template, p)` (renderiza um produto
      por página aplicando as variáveis no template);
    - em `construirHtml`, volte a escolher o template por layout

@@ -181,8 +181,8 @@ function popularSelectsCategoria() {
   // (ex.: depois de salvar ou de sincronizar sem recarregar a página).
   const valorProdutoAtual = selectCategoriaProduto.value;
   selectCategoriaProduto.innerHTML = categorias.length
-    ? `<option value="">— selecione —</option>${opcoesProduto}`
-    : '<option value="">— crie uma categoria antes —</option>';
+    ? `<option value="">- selecione -</option>${opcoesProduto}`
+    : '<option value="">- crie uma categoria antes -</option>';
   if (categorias.find((c) => c.id === valorProdutoAtual)) selectCategoriaProduto.value = valorProdutoAtual;
 
   const contagem = new Map();
@@ -533,7 +533,7 @@ let dragProdId = null;
 // (mesma <ul class="lista">); arrastar para outra categoria é ignorado.
 function ativarDragProdutos() {
   grupos.querySelectorAll('.item[data-id]').forEach((el) => {
-    // O card só fica arrastável enquanto o handle (⋮⋮) está pressionado — assim
+    // O card só fica arrastável enquanto o handle (⋮⋮) está pressionado - assim
     // arrastar o corpo do card não move nada, só a "alça" no canto superior.
     const handle = el.querySelector('.item-drag');
     if (handle) {
@@ -577,8 +577,8 @@ function ativarDragProdutos() {
 }
 
 // Reconstrói a ordem global substituindo, in-place, os produtos da categoria
-// reordenada pela nova sequência — preservando a posição relativa das demais
-// categorias — e envia a lista COMPLETA para não arriscar perda de dados.
+// reordenada pela nova sequência - preservando a posição relativa das demais
+// categorias - e envia a lista COMPLETA para não arriscar perda de dados.
 async function reordenarProdutos(novaOrdemCategoria) {
   const fila = [...novaOrdemCategoria];
   const setCat = new Set(novaOrdemCategoria);
@@ -750,7 +750,7 @@ previewFoto.addEventListener('click', (ev) => {
   if (!img) return;
   const cor = corDoPixel(img, ev);
   if (!cor) {
-    mostrarToast('Pixel transparente — clique sobre o produto', 'erro');
+    mostrarToast('Pixel transparente - clique sobre o produto', 'erro');
     return;
   }
   if (alvoContaGota === 'cor2' && !usarCor2.checked) {
@@ -949,7 +949,7 @@ window.addEventListener('beforeunload', (e) => {
 });
 
 // Ctrl+S salva o produto; Esc cancela a edição. Com uma janela (dialog) aberta
-// os atalhos ficam com ela — Esc fecha a janela, não o formulário.
+// os atalhos ficam com ela - Esc fecha a janela, não o formulário.
 document.addEventListener('keydown', (e) => {
   const dialogoAberto = !!document.querySelector('dialog[open]');
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -983,7 +983,7 @@ new ResizeObserver(() => {
 }).observe(topo);
 
 // Carimbo anexado às URLs das fotos: quando muda, o navegador baixa a foto de
-// novo em vez de mostrar a antiga do cache — necessário porque a foto nova é
+// novo em vez de mostrar a antiga do cache - necessário porque a foto nova é
 // salva com o mesmo nome (ex.: CM-001.webp). Há dois níveis:
 // - versaoFotos: vale para todas; muda quando muitas fotos podem ter mudado
 //   (sincronização, importação de pasta).
@@ -1061,7 +1061,7 @@ function editar(id) {
   const p = produtos.find((x) => x.id === id);
   if (!p) return;
   // "Editar" no mesmo cinto que já está aberto só traz o formulário para a
-  // vista — recarregar os campos jogaria fora o que já foi digitado.
+  // vista - recarregar os campos jogaria fora o que já foi digitado.
   if (formProduto.elements.id.value === id) {
     mostrarFormProduto();
     return;
@@ -1137,7 +1137,7 @@ async function alternarAtivo(id) {
   });
   if (resposta.ok) {
     p.ativo = novoAtivo;
-    mostrarToast(novoAtivo ? 'Produto ativado' : 'Produto desativado — fora do PDF', 'sucesso');
+    mostrarToast(novoAtivo ? 'Produto ativado' : 'Produto desativado - fora do PDF', 'sucesso');
     renderProdutos();
   } else {
     mostrarToast('Erro ao alterar status do produto', 'erro');
@@ -1156,7 +1156,7 @@ async function alternarAtivosGrupo(categoriaId, ativar) {
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
     const n = vaoSair.length;
     const ok = await confirmarComCaixa({
-      titulo: `Desativar todos — ${cat ? cat.nome : ''}`,
+      titulo: `Desativar todos - ${cat ? cat.nome : ''}`,
       resumoHtml: `<strong>${n} cinto${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai ser desativado e sai' : 'vão ser desativados e saem'} do PDF do catálogo:`,
       itensHtml: vaoSair.map((p) => `<li><strong>${esc(p.codigo)}</strong> <span>${esc(p.nome)}</span></li>`),
       info: 'Nada é apagado: dá para religar depois com "Ativar todos" ou um a um no card.',
@@ -1191,7 +1191,7 @@ async function alternarAtivosGrupo(categoriaId, ativar) {
 
 // Janela de confirmação para ações em massa (Renumerar códigos, Desativar
 // todos): mostra a lista do que vai mudar e só libera o botão depois de marcar
-// a caixa de checagem — Enter ou um clique distraído não bastam.
+// a caixa de checagem - Enter ou um clique distraído não bastam.
 // resumoHtml e itensHtml já devem vir escapados. Resolve true (confirmou) ou
 // false (Cancelar, Esc ou fechar).
 const dlgConfirmacao = $('#dlg-confirmacao');
@@ -1229,7 +1229,7 @@ function confirmarComCaixa({ titulo, resumoHtml, itensHtml, info, textoCaixa, te
 function confirmarRenumeracao(cat, plano) {
   const n = plano.mudancas;
   return confirmarComCaixa({
-    titulo: `Renumerar códigos — ${cat.nome}`,
+    titulo: `Renumerar códigos - ${cat.nome}`,
     resumoHtml: `<strong>${n} código${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai' : 'vão'} mudar, seguindo a ordem atual dos cards:`,
     itensHtml: plano.itens
       .filter((it) => it.mudou)

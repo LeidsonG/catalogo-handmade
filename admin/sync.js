@@ -1,4 +1,4 @@
-// Sincronização com o GitHub — parte do admin.
+// Sincronização com o GitHub - parte do admin.
 // Usa funções e variáveis globais de admin.js ($, carregar, mostrarToast,
 // produtos, categorias, versaoFotos, esc, formatarPreco).
 //
@@ -103,7 +103,7 @@ $('#cfg-remover').addEventListener('click', async () => {
 
 btnSincronizar.addEventListener('click', () => sincronizar());
 
-// silencioso: usado ao abrir o app — não mostra a janela de progresso nem
+// silencioso: usado ao abrir o app - não mostra a janela de progresso nem
 // pede configuração; só avisa se algo mudou ou se há conflito para resolver.
 async function sincronizar({ silencioso = false, resolucoes = {} } = {}) {
   if (syncRodando) return;
@@ -232,12 +232,12 @@ function tituloConflito(c) {
   if (c.tipo === 'arquivo') {
     const p = c.produtoLocal || c.produtoRemoto;
     const arquivo = esc(c.caminho.split('/').pop());
-    return p ? `Foto do produto ${esc(p.codigo || '')} — ${esc(p.nome || '')} <small>(${arquivo})</small>` : `Foto ${arquivo}`;
+    return p ? `Foto do produto ${esc(p.codigo || '')} - ${esc(p.nome || '')} <small>(${arquivo})</small>` : `Foto ${arquivo}`;
   }
   if (c.tipo === 'intro') return 'Introdução do catálogo';
   const item = c.local || c.remoto || {};
   if (c.tipo === 'categoria') return `Categoria "${esc(item.nome || c.id)}"`;
-  return `Produto ${esc(item.codigo || '')} — ${esc(item.nome || '')}`;
+  return `Produto ${esc(item.codigo || '')} - ${esc(item.nome || '')}`;
 }
 
 // Como o cadastro fica se este lado for escolhido: o merge automático já juntou
@@ -340,7 +340,7 @@ $('#conf-todos-local').addEventListener('click', () => conflitosAtuais.forEach((
 $('#conf-todos-remoto').addEventListener('click', () => conflitosAtuais.forEach((_, i) => escolher(i, 'remoto')));
 $('#conf-cancelar').addEventListener('click', () => {
   dlgConflitos.close();
-  mostrarToast('Sincronização não concluída — nada foi alterado', '');
+  mostrarToast('Sincronização não concluída - nada foi alterado', '');
 });
 $('#conf-continuar').addEventListener('click', () => {
   dlgConflitos.close();
