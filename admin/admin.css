@@ -174,6 +174,12 @@ html, body {
   letter-spacing: normal;
 }
 
+/* Só estica para baixo: puxar para o lado passava da largura do painel. */
+.form textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
