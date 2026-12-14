@@ -3,6 +3,7 @@
 //   POST   /api/sync/config        → salva o token (depois de testar)
 //   DELETE /api/sync/config        → remove o token desta máquina
 //   POST   /api/sync               → sincroniza dados (+ atualiza o código no .exe)
+//   GET    /api/sync/pendencias    → quantas alterações locais faltam enviar
 //   GET    /api/sync/progresso     → mensagem de progresso da sync em andamento
 //   GET    /api/sync/previa/:nome  → foto remota de um conflito (para comparar)
 //   POST   /api/sistema/reiniciar  → reinicia o servidor (só no app empacotado)
@@ -76,6 +77,22 @@ router.post('/sync/config', async (req, res) => {
 router.delete('/sync/config', (_req, res) => {
   fs.rmSync(CONFIG, { force: true });
   res.json({ ok: true });
+});
+
+// Quantas alterações desta máquina ainda não foram enviadas (sem internet).
+// Durante uma sincronização responde na hora, sem contar: a contagem ficaria
+// presa no comLock até a sync terminar e logo estaria desatualizada.
+router.get('/sync/pendencias', async (_req, res) => {
+  if (!lerConfig().token) return res.json({ configurado: false, total: 0 });
+  if (sync.sincronizando()) return res.json({ configurado: true, emAndamento: true, total: 0 });
+  try {
+    // comLock: não lê um JSON no meio de uma gravação.
+    const p = await comLock(() => sync.pendenciasLocais(DADOS));
+    res.json({ configurado: true, ...p });
+  } catch (err) {
+    console.error('[sync/pendencias]', err);
+    res.status(500).json({ erro: 'Não foi possível verificar as alterações pendentes.' });
+  }
 });
 
 router.get('/sync/progresso', (_req, res) => {

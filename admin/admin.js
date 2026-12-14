@@ -415,6 +415,9 @@ function renderProdutos() {
   });
   ativarDragProdutos();
   atualizarDestaqueEdicao();
+  // A lista muda depois de salvar, excluir, ativar, reordenar...: recalcula o
+  // que falta sincronizar (sync.js, carregado depois deste arquivo).
+  if (typeof agendarPendenciasSync === 'function') agendarPendenciasSync();
 }
 
 // Marca na lista o card do produto que está aberto no formulário.
@@ -1361,7 +1364,11 @@ btnTrocarSenha.addEventListener('click', async () => {
 // Após salvar/excluir, recarrega a página inteira para garantir que tudo
 // que está na tela (incluindo imagens que podem estar em cache) reflita
 // o novo estado. Pequeno delay para o toast de sucesso ser visível antes.
+// saidaProgramada: recarregamento feito pelo próprio sistema, que não deve
+// disparar o lembrete de sincronizar ao fechar a aba (sync.js).
+let saidaProgramada = false;
 function recarregarPagina() {
+  saidaProgramada = true;
   setTimeout(() => location.reload(), 700);
 }
 

@@ -135,6 +135,7 @@ async function sincronizar({ silencioso = false, resolucoes = {} } = {}) {
     syncRodando = false;
     btnSincronizar.disabled = false;
     btnSincronizar.textContent = '🔄 Sincronizar';
+    agendarPendenciasSync();
   }
   fecharProgresso();
 
@@ -188,7 +189,7 @@ async function reiniciarAposAtualizacao(versao) {
   for (let i = 0; i < 60; i += 1) {
     try {
       const r = await fetch('/api/sistema', { cache: 'no-store' });
-      if (r.ok) { location.reload(); return; }
+      if (r.ok) { saidaProgramada = true; location.reload(); return; }
     } catch {}
     await new Promise((r) => setTimeout(r, 1000));
   }
@@ -347,9 +348,94 @@ $('#conf-continuar').addEventListener('click', () => {
   sincronizar({ resolucoes: { ...resolucoesAnteriores, ...Object.fromEntries(escolhas) } });
 });
 
+/* ---------- Alterações não enviadas ---------- */
+
+// O que mudou nesta máquina e ainda não foi para o GitHub (o servidor compara
+// com a última sincronização, sem internet). Aparece como número no botão
+// Sincronizar e como frase no bloco "Sincronização e fotos", e decide se vale
+// lembrar de sincronizar ao fechar a aba.
+let pendentesSync = { total: 0 };
+let timerPendencias = null;
+const syncPendentes = $('#sync-pendentes');
+const TITULO_BTN_SYNC = btnSincronizar.title;
+
+function plural(n, singular, pluralTexto) {
+  return `${n} ${n === 1 ? singular : pluralTexto}`;
+}
+
+// "2 cintos, 1 foto e a introdução"
+function descreverPendencias(p) {
+  const partes = [];
+  if (p.produtos) partes.push(plural(p.produtos, 'cinto', 'cintos'));
+  if (p.fotos) partes.push(plural(p.fotos, 'foto', 'fotos'));
+  if (p.categorias) partes.push(plural(p.categorias, 'categoria', 'categorias'));
+  if (p.intro) partes.push('a introdução');
+  return partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}` : (partes[0] || '');
+}
+
+async function atualizarPendenciasSync() {
+  clearTimeout(timerPendencias);
+  try {
+    const r = await fetch('/api/sync/pendencias', { cache: 'no-store' });
+    if (!r.ok) return;
+    const p = await r.json();
+    if (p.emAndamento) return; // a sync em curso atualiza no fim
+    pendentesSync = p;
+  } catch { return; }
+  const n = pendentesSync.total || 0;
+  btnSincronizar.dataset.pendentes = n > 0 ? (n > 99 ? '99+' : String(n)) : '';
+  btnSincronizar.title = n > 0
+    ? `Ainda não enviado para a outra máquina: ${descreverPendencias(pendentesSync)}`
+    : TITULO_BTN_SYNC;
+  syncPendentes.hidden = n === 0;
+  syncPendentes.innerHTML = n > 0
+    ? `⚠️ <strong>${plural(n, 'alteração', 'alterações')}</strong> ainda não ${n === 1 ? 'enviada' : 'enviadas'}: ${esc(descreverPendencias(pendentesSync))}.`
+    : '';
+}
+
+// Chamado pelo admin.js sempre que a lista é redesenhada (salvar, excluir,
+// ativar, reordenar...). Espera um pouco para juntar várias mudanças seguidas.
+function agendarPendenciasSync() {
+  clearTimeout(timerPendencias);
+  timerPendencias = setTimeout(atualizarPendenciasSync, 600);
+}
+
+// Rede de segurança para mudanças que não passam pela lista.
+setInterval(atualizarPendenciasSync, 60000);
+window.addEventListener('focus', agendarPendenciasSync);
+
+/* ---------- Lembrete ao fechar a aba ---------- */
+
+// O navegador não deixa colocar botões próprios no aviso de fechar a aba: só
+// a pergunta padrão dele ("Sair do site?"). Se a pessoa escolher ficar, a
+// página continua viva e o setTimeout abaixo roda, abrindo a nossa janela com
+// "Sincronizar agora". Se ela sair, a página some antes do timer rodar.
+// Recarregamentos do próprio sistema (saidaProgramada) não perguntam nada.
+const dlgLembreteSync = $('#dlg-lembrete-sync');
+
+window.addEventListener('beforeunload', (e) => {
+  if (saidaProgramada || syncRodando || !(pendentesSync.total > 0)) return;
+  e.preventDefault();
+  e.returnValue = '';
+  setTimeout(abrirLembreteSync, 0);
+});
+
+function abrirLembreteSync() {
+  if (!(pendentesSync.total > 0) || dlgLembreteSync.open || document.querySelector('dialog[open]')) return;
+  const n = pendentesSync.total;
+  $('#lembrete-texto').innerHTML = `Nesta máquina há <strong>${plural(n, 'alteração', 'alterações')}</strong> que ainda não ${n === 1 ? 'foi enviada' : 'foram enviadas'}: ${esc(descreverPendencias(pendentesSync))}.`;
+  dlgLembreteSync.showModal();
+}
+
+$('#lembrete-sincronizar').addEventListener('click', () => {
+  dlgLembreteSync.close();
+  sincronizar();
+});
+
 /* ---------- Início ---------- */
 
 (async () => {
   await atualizarStatus();
-  if (sistema?.configurado) sincronizar({ silencioso: true });
+  if (sistema?.configurado) await sincronizar({ silencioso: true });
+  atualizarPendenciasSync();
 })();

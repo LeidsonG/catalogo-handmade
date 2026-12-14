@@ -116,6 +116,7 @@
       <section class="bloco">
         <h2>Sincronização e fotos</h2>
         <p class="sync-status" id="sync-status">Carregando…</p>
+        <p class="sync-pendentes" id="sync-pendentes" hidden></p>
         <button id="btn-config-sync" class="botao botao-fantasma botao-bloco">Configurar sincronização</button>
         <button id="btn-importar-fotos" class="botao botao-secundario botao-bloco">📁 Importar fotos de uma pasta</button>
         <input type="file" id="input-pasta-fotos" webkitdirectory multiple hidden>
@@ -197,6 +198,20 @@
       <p id="progresso-texto">Sincronizando…</p>
       <p class="dialogo-info">Não feche o programa.</p>
     </div>
+  </dialog>
+
+  <!-- Lembrete ao tentar fechar a aba com alterações não sincronizadas -->
+  <dialog id="dlg-lembrete-sync" class="dialogo">
+    <form method="dialog" class="dialogo-corpo">
+      <h2>Alterações não sincronizadas</h2>
+      <p id="lembrete-texto"></p>
+      <p class="dialogo-info">Elas continuam salvas neste computador. A outra máquina só recebe depois de sincronizar.</p>
+      <div class="dialogo-acoes">
+        <span class="espaco"></span>
+        <button value="cancelar" class="botao botao-fantasma">Agora não</button>
+        <button type="button" class="botao botao-sync" id="lembrete-sincronizar">🔄 Sincronizar agora</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Mensagem genérica (resumos) -->

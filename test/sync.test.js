@@ -8,7 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { githubFalso } = require('./github-falso');
-const { sincronizar } = require('../lib/sync');
+const { sincronizar, pendenciasLocais } = require('../lib/sync');
 
 function maquina() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalogo-sync-'));
@@ -248,4 +248,24 @@ test('excluir um produto continua funcionando com a proteção', async () => {
   await eu.sync(gh);
   await ela.sync(gh);
   assert.equal(ela.produtos().length, 1);
+});
+
+test('pendências locais: conta o que mudou desde a última sincronização, sem gravar nada', async () => {
+  const { gh, eu } = await cenarioInicial();
+  const zerado = { produtos: 0, categorias: 0, intro: 0, fotos: 0, total: 0 };
+  assert.deepEqual(pendenciasLocais(eu.dir), zerado, 'logo após sincronizar não há pendências');
+
+  const estadoAntes = eu.ler('data/.sync/estado.json');
+  eu.setProdutos([
+    ...eu.produtos().map((p) => (p.id === 'p00001' ? { ...p, preco: 99 } : p)).filter((p) => p.id !== 'p00002'),
+    prod(3),
+  ]); // 1 alterado + 1 excluído + 1 novo
+  eu.escrever('data/intro.json', { marca: 'Handmade Couros' });
+  eu.escrever('uploads/produtos/CM-001.webp', 'FOTO-1-NOVA');
+  eu.escrever('uploads/produtos/CM-003.webp', 'FOTO-3');
+  assert.deepEqual(pendenciasLocais(eu.dir), { produtos: 3, categorias: 0, intro: 1, fotos: 2, total: 6 });
+  assert.equal(eu.ler('data/.sync/estado.json'), estadoAntes, 'consultar não pode alterar o estado da sync');
+
+  assert.equal((await eu.sync(gh)).status, 'ok');
+  assert.deepEqual(pendenciasLocais(eu.dir), zerado, 'depois de sincronizar volta a zero');
 });
