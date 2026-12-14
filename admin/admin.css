@@ -1153,8 +1153,8 @@ html, body {
 .passos code { background: var(--cor-fundo); padding: 1px 5px; border-radius: 4px; }
 .msg-corpo { font-size: 14px; line-height: 1.5; max-height: 60vh; overflow: auto; }
 
-/* Confirmação de "Renumerar códigos" */
-.ren-lista {
+/* Janela de confirmação com caixa de checagem (Renumerar, Desativar todos) */
+.cfm-lista {
   margin: 0;
   padding: 8px 12px;
   list-style: none;
@@ -1168,10 +1168,10 @@ html, body {
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
 }
-.ren-lista li { padding: 2px 0; break-inside: avoid; }
-.ren-lista span { color: var(--cor-suave); }
-.ren-lista strong { color: var(--cor-acento); }
-.dialogo-corpo label.ren-confirma {
+.cfm-lista li { padding: 2px 0; break-inside: avoid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfm-lista span { color: var(--cor-suave); }
+.cfm-lista strong { color: var(--cor-acento); }
+.dialogo-corpo label.cfm-confirma {
   flex-direction: row;
   align-items: center;
   gap: 8px;
@@ -1182,7 +1182,7 @@ html, body {
   color: #7a4a10;
   cursor: pointer;
 }
-.ren-confirma input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+.cfm-confirma input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
 .msg-corpo ul { margin: 6px 0; padding-left: 20px; }
 
 .dialogo-progresso { max-width: 360px; text-align: center; }

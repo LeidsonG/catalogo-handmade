@@ -1147,6 +1147,31 @@ async function alternarAtivo(id) {
 async function alternarAtivosGrupo(categoriaId, ativar) {
   const alvo = produtos.filter((p) => p.categoriaId === categoriaId);
   if (!alvo.length) return;
+  // Desativar tira a categoria inteira do PDF: pede confirmação com a lista
+  // dos que vão sair. Ativar não pergunta (só devolve cintos ao PDF).
+  if (!ativar) {
+    const cat = categorias.find((c) => c.id === categoriaId);
+    const vaoSair = alvo
+      .filter((p) => p.ativo !== false)
+      .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+    const n = vaoSair.length;
+    const ok = await confirmarComCaixa({
+      titulo: `Desativar todos — ${cat ? cat.nome : ''}`,
+      resumoHtml: `<strong>${n} cinto${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai ser desativado e sai' : 'vão ser desativados e saem'} do PDF do catálogo:`,
+      itensHtml: vaoSair.map((p) => `<li><strong>${esc(p.codigo)}</strong> <span>${esc(p.nome)}</span></li>`),
+      info: 'Nada é apagado: dá para religar depois com "Ativar todos" ou um a um no card.',
+      textoCaixa: 'Sim, quero desativar todos os cintos desta categoria',
+      textoBotao: 'Desativar todos',
+    });
+    if (!ok) return;
+  }
+  // Um PUT por cinto leva alguns segundos numa categoria grande: trava o botão
+  // para não disparar de novo no meio. renderProdutos() no fim recria o botão.
+  const btnGrupo = grupos.querySelector(`[data-bulk-catid="${categoriaId}"]`);
+  if (btnGrupo) {
+    btnGrupo.disabled = true;
+    btnGrupo.textContent = ativar ? 'Ativando…' : 'Desativando…';
+  }
   const resultados = await Promise.all(
     alvo.map((p) =>
       fetch(`/api/produtos/${p.id}`, {
@@ -1164,40 +1189,54 @@ async function alternarAtivosGrupo(categoriaId, ativar) {
   renderProdutos();
 }
 
-// Janela de confirmação da renumeração: mostra todos os códigos que mudam e
-// só libera o botão depois de marcar a caixa "conferi a lista" — Enter ou um
-// clique distraído não bastam para uma operação que muda códigos e fotos.
-// Resolve true (confirmou) ou false (Cancelar, Esc ou fechar).
-const dlgRenumerar = $('#dlg-renumerar');
-const renCheck = $('#ren-check');
-const renConfirmar = $('#ren-confirmar');
+// Janela de confirmação para ações em massa (Renumerar códigos, Desativar
+// todos): mostra a lista do que vai mudar e só libera o botão depois de marcar
+// a caixa de checagem — Enter ou um clique distraído não bastam.
+// resumoHtml e itensHtml já devem vir escapados. Resolve true (confirmou) ou
+// false (Cancelar, Esc ou fechar).
+const dlgConfirmacao = $('#dlg-confirmacao');
+const cfmCheck = $('#cfm-check');
+const cfmConfirmar = $('#cfm-confirmar');
 
-renCheck.addEventListener('change', () => { renConfirmar.disabled = !renCheck.checked; });
+cfmCheck.addEventListener('change', () => { cfmConfirmar.disabled = !cfmCheck.checked; });
 
-function confirmarRenumeracao(cat, plano) {
-  const mudancas = plano.itens.filter((it) => it.mudou);
-  const n = plano.mudancas;
-  $('#ren-titulo').textContent = `Renumerar códigos — ${cat.nome}`;
-  $('#ren-resumo').innerHTML = `<strong>${n} código${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai' : 'vão'} mudar, seguindo a ordem atual dos cards:`;
-  $('#ren-lista').innerHTML = mudancas
-    .map((it) => `<li><span>${esc(it.de)}</span> → <strong>${esc(it.para)}</strong></li>`)
-    .join('');
-  renCheck.checked = false;
-  renConfirmar.disabled = true;
+function confirmarComCaixa({ titulo, resumoHtml, itensHtml, info, textoCaixa, textoBotao }) {
+  $('#cfm-titulo').textContent = titulo;
+  $('#cfm-resumo').innerHTML = resumoHtml;
+  $('#cfm-lista').innerHTML = itensHtml.join('');
+  $('#cfm-info').textContent = info;
+  $('#cfm-texto-check').textContent = textoCaixa;
+  cfmConfirmar.textContent = textoBotao;
+  cfmCheck.checked = false;
+  cfmConfirmar.disabled = true;
 
   return new Promise((resolve) => {
     const confirmar = () => {
-      if (!renCheck.checked) return;
+      if (!cfmCheck.checked) return;
       resolve(true);
-      dlgRenumerar.close('confirmar');
+      dlgConfirmacao.close('confirmar');
     };
-    renConfirmar.addEventListener('click', confirmar);
-    dlgRenumerar.addEventListener('close', () => {
-      renConfirmar.removeEventListener('click', confirmar);
+    cfmConfirmar.addEventListener('click', confirmar);
+    dlgConfirmacao.addEventListener('close', () => {
+      cfmConfirmar.removeEventListener('click', confirmar);
       resolve(false); // sem efeito se já confirmou
     }, { once: true });
-    dlgRenumerar.showModal();
-    $('#ren-lista').scrollTop = 0;
+    dlgConfirmacao.showModal();
+    $('#cfm-lista').scrollTop = 0;
+  });
+}
+
+function confirmarRenumeracao(cat, plano) {
+  const n = plano.mudancas;
+  return confirmarComCaixa({
+    titulo: `Renumerar códigos — ${cat.nome}`,
+    resumoHtml: `<strong>${n} código${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai' : 'vão'} mudar, seguindo a ordem atual dos cards:`,
+    itensHtml: plano.itens
+      .filter((it) => it.mudou)
+      .map((it) => `<li><span>${esc(it.de)}</span> → <strong>${esc(it.para)}</strong></li>`),
+    info: 'As fotos são renomeadas junto para continuar casando com o código. O código novo aparece no PDF.',
+    textoCaixa: 'Sim, conferi a lista e quero renumerar os códigos',
+    textoBotao: 'Renumerar códigos',
   });
 }
 

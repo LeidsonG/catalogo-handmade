@@ -208,21 +208,22 @@
     </form>
   </dialog>
 
-  <!-- Confirmação de "Renumerar códigos" -->
-  <dialog id="dlg-renumerar" class="dialogo">
+  <!-- Confirmação com caixa de checagem (Renumerar códigos, Desativar todos).
+       Os textos são preenchidos por confirmarComCaixa() no admin.js. -->
+  <dialog id="dlg-confirmacao" class="dialogo">
     <form method="dialog" class="dialogo-corpo">
-      <h2 id="ren-titulo">Renumerar códigos</h2>
-      <p id="ren-resumo"></p>
-      <ul id="ren-lista" class="ren-lista"></ul>
-      <p class="dialogo-info">As fotos são renomeadas junto para continuar casando com o código. O código novo aparece no PDF.</p>
-      <label class="ren-confirma">
-        <input type="checkbox" id="ren-check">
-        <span>Sim, conferi a lista e quero renumerar os códigos</span>
+      <h2 id="cfm-titulo"></h2>
+      <p id="cfm-resumo"></p>
+      <ul id="cfm-lista" class="cfm-lista"></ul>
+      <p class="dialogo-info" id="cfm-info"></p>
+      <label class="cfm-confirma">
+        <input type="checkbox" id="cfm-check">
+        <span id="cfm-texto-check"></span>
       </label>
       <div class="dialogo-acoes">
         <span class="espaco"></span>
         <button value="cancelar" class="botao botao-fantasma">Cancelar</button>
-        <button type="button" class="botao botao-primario" id="ren-confirmar" disabled>Renumerar códigos</button>
+        <button type="button" class="botao botao-primario" id="cfm-confirmar" disabled></button>
       </div>
     </form>
   </dialog>
