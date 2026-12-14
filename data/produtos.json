@@ -474,7 +474,7 @@
       "cor1": "#996a56",
       "cor2": "#c3dcf4",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 33
     },
     {
@@ -488,7 +488,7 @@
       "cor1": "#6d3e3a",
       "cor2": "#62c6e3",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 34
     },
     {
@@ -502,7 +502,7 @@
       "cor1": "#935d39",
       "cor2": "#5ecde4",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 35
     },
     {
@@ -516,7 +516,7 @@
       "cor1": "#d4805a",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 36
     },
     {
@@ -530,7 +530,7 @@
       "cor1": "#020303",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 37
     },
     {
@@ -544,7 +544,7 @@
       "cor1": "#4a2e2a",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 38
     },
     {
@@ -558,7 +558,7 @@
       "cor1": "#0b0f19",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 39
     },
     {
@@ -572,7 +572,7 @@
       "cor1": "#402a12",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 40
     },
     {
@@ -586,7 +586,7 @@
       "cor1": "#a54722",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 41
     },
     {
@@ -600,7 +600,7 @@
       "cor1": "#963c2f",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 42
     },
     {
@@ -614,7 +614,7 @@
       "cor1": "#d9bdba",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 43
     },
     {
@@ -628,7 +628,7 @@
       "cor1": "#111218",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 44
     },
     {
@@ -642,7 +642,7 @@
       "cor1": "#141415",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 45
     },
     {
@@ -656,7 +656,7 @@
       "cor1": "#181616",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 46
     },
     {
@@ -670,7 +670,7 @@
       "cor1": "#7e5044",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 47
     },
     {
@@ -684,7 +684,7 @@
       "cor1": "#74543c",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 48
     },
     {
@@ -698,7 +698,7 @@
       "cor1": "#783826",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 49
     },
     {
@@ -712,7 +712,7 @@
       "cor1": "#654235",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 50
     },
     {
@@ -726,7 +726,7 @@
       "cor1": "#8f4c27",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 51
     },
     {
@@ -740,7 +740,7 @@
       "cor1": "#1a181a",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 52
     },
     {
@@ -754,7 +754,7 @@
       "cor1": "#3c1a14",
       "cor2": "#755148",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 53
     },
     {
@@ -768,7 +768,7 @@
       "cor1": "#ba8d7c",
       "cor2": "#0c519c",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 54
     },
     {
@@ -782,7 +782,7 @@
       "cor1": "#624238",
       "cor2": "#a1a524",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 55
     },
     {
@@ -796,7 +796,7 @@
       "cor1": "#67442e",
       "cor2": "#cba223",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 56
     },
     {
@@ -810,7 +810,7 @@
       "cor1": "#a27e6c",
       "cor2": "#131217",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 57
     },
     {
@@ -824,7 +824,7 @@
       "cor1": "#714636",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 58
     },
     {
@@ -838,7 +838,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 59
     },
     {
@@ -852,7 +852,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 60
     },
     {
@@ -866,7 +866,7 @@
       "cor1": "#8b5b46",
       "cor2": "#4e82bf",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 61
     },
     {
@@ -880,7 +880,7 @@
       "cor1": "#a37669",
       "cor2": "#0b101b",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 62
     },
     {
@@ -894,7 +894,7 @@
       "cor1": "#ba7358",
       "cor2": "#c83239",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 63
     },
     {
@@ -908,7 +908,7 @@
       "cor1": "#874729",
       "cor2": "#dff5fb",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 64
     },
     {
@@ -922,7 +922,7 @@
       "cor1": "#b07e66",
       "cor2": "#170d0d",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 65
     },
     {
@@ -936,7 +936,7 @@
       "cor1": "#492c38",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 66
     },
     {
@@ -950,7 +950,7 @@
       "cor1": "#996f5e",
       "cor2": "#f2f2f2",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 67
     },
     {
@@ -964,7 +964,7 @@
       "cor1": "#d3ada2",
       "cor2": "#106bb6",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 68
     },
     {
@@ -978,7 +978,7 @@
       "cor1": "#cd8f67",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 69
     },
     {
@@ -992,7 +992,7 @@
       "cor1": "#a57865",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 70
     },
     {
@@ -1006,7 +1006,7 @@
       "cor1": "#5e3a48",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 71
     },
     {
@@ -1020,7 +1020,7 @@
       "cor1": "#ba8a6b",
       "cor2": "#1a191e",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 72
     },
     {
@@ -1034,7 +1034,7 @@
       "cor1": "#a7755a",
       "cor2": "#101012",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 73
     },
     {
@@ -1048,7 +1048,7 @@
       "cor1": "#997f6a",
       "cor2": "#213d31",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 74
     },
     {
@@ -1062,7 +1062,7 @@
       "cor1": "#cb8f6e",
       "cor2": "#e6e6e6",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 75
     },
     {
@@ -1076,7 +1076,7 @@
       "cor1": "#e39778",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 76
     },
     {
@@ -1090,7 +1090,7 @@
       "cor1": "#5f3629",
       "cor2": "#e6f6fa",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 77
     },
     {
@@ -1104,7 +1104,7 @@
       "cor1": "#805b47",
       "cor2": "#090a0e",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 78
     },
     {
@@ -1118,7 +1118,7 @@
       "cor1": "#1c2731",
       "cor2": "#c9bab3",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 79
     },
     {
@@ -1132,7 +1132,7 @@
       "cor1": "#a1806f",
       "cor2": "#0f1014",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 80
     },
     {
@@ -1146,7 +1146,7 @@
       "cor1": "#875d4c",
       "cor2": "#1f0c09",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 81
     },
     {
@@ -1160,7 +1160,7 @@
       "cor1": "#987462",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 82
     },
     {
@@ -1174,7 +1174,7 @@
       "cor1": "#9e553a",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 83
     },
     {
@@ -1188,7 +1188,7 @@
       "cor1": "#8e664e",
       "cor2": "#285d2c",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 84
     },
     {
@@ -1202,7 +1202,7 @@
       "cor1": "#121317",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 85
     },
     {
@@ -1216,7 +1216,7 @@
       "cor1": "#8c553a",
       "cor2": "#121622",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 86
     },
     {
@@ -1230,7 +1230,7 @@
       "cor1": "#70483c",
       "cor2": "#191d1f",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 87
     },
     {
@@ -1244,7 +1244,7 @@
       "cor1": "#98675b",
       "cor2": "#0f0f1e",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 88
     },
     {
@@ -1258,7 +1258,7 @@
       "cor1": "#11191a",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 89
     },
     {
@@ -1272,7 +1272,7 @@
       "cor1": "#9b6851",
       "cor2": "#0c0c0c",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 90
     },
     {
@@ -1286,7 +1286,7 @@
       "cor1": "#111f2b",
       "cor2": "#bba094",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 91
     },
     {
@@ -1300,7 +1300,7 @@
       "cor1": "#241e1b",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 92
     },
     {
@@ -1314,7 +1314,7 @@
       "cor1": "#9c765c",
       "cor2": "#111419",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 93
     },
     {
@@ -1328,7 +1328,7 @@
       "cor1": "#d37a64",
       "cor2": "#322b2a",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 94
     },
     {
@@ -1342,7 +1342,7 @@
       "cor1": "#ad5838",
       "cor2": "#2a58ac",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 95
     },
     {
@@ -1356,7 +1356,7 @@
       "cor1": "#a35328",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 96
     },
     {
@@ -1370,7 +1370,7 @@
       "cor1": "#aa5223",
       "cor2": "#201d1b",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 97
     },
     {
@@ -1384,7 +1384,7 @@
       "cor1": "#1f1f1d",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 98
     },
     {
@@ -1440,7 +1440,7 @@
       "cor1": "#c1754f",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 102
     },
     {
@@ -1454,7 +1454,7 @@
       "cor1": "#9a5740",
       "cor2": "#2b2936",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 103
     },
     {
@@ -1468,7 +1468,7 @@
       "cor1": "#0f0a0e",
       "cor2": "#6c5947",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 104
     },
     {
@@ -1482,7 +1482,7 @@
       "cor1": "#6d423b",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 105
     },
     {
@@ -1496,7 +1496,7 @@
       "cor1": "#80371b",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 106
     },
     {
@@ -1510,7 +1510,7 @@
       "cor1": "#16171d",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 107
     },
     {
@@ -1524,7 +1524,7 @@
       "cor1": "#5d3c3b",
       "cor2": "#b08768",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 108
     },
     {
@@ -1538,7 +1538,7 @@
       "cor1": "#894e29",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 109
     },
     {
@@ -1552,7 +1552,7 @@
       "cor1": "#171312",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 110
     },
     {
@@ -1566,7 +1566,7 @@
       "cor1": "#502c17",
       "cor2": "#013f8e",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 111
     },
     {
@@ -1580,7 +1580,7 @@
       "cor1": "#905d53",
       "cor2": "#fdc55d",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 112
     },
     {
@@ -1594,7 +1594,7 @@
       "cor1": "#481f27",
       "cor2": "#155a9a",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 113
     },
     {
@@ -1608,7 +1608,7 @@
       "cor1": "#976e5e",
       "cor2": "#bc2627",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 114
     },
     {
@@ -1622,7 +1622,7 @@
       "cor1": "#7d5455",
       "cor2": "#3c94d7",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 115
     },
     {
@@ -1636,7 +1636,7 @@
       "cor1": "#602c1f",
       "cor2": "#a3211b",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 116
     },
     {
@@ -1650,7 +1650,7 @@
       "cor1": "#2d2a3b",
       "cor2": "#0152a3",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 117
     },
     {
@@ -1664,7 +1664,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 118
     },
     {
@@ -1678,7 +1678,7 @@
       "cor1": "#8e2c36",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 119
     },
     {
@@ -1692,7 +1692,7 @@
       "cor1": "#873815",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 120
     },
     {
@@ -1734,7 +1734,7 @@
       "cor1": "#a58b6f",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 123
     },
     {
@@ -1748,7 +1748,7 @@
       "cor1": "#573f3f",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 124
     },
     {
@@ -1762,7 +1762,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 125
     },
     {
@@ -1776,7 +1776,7 @@
       "cor1": "#4b3126",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 126
     },
     {
@@ -1790,7 +1790,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 127
     },
     {
@@ -1804,7 +1804,7 @@
       "cor1": "#10202c",
       "cor2": "#c29f8e",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 128
     },
     {
@@ -1818,7 +1818,7 @@
       "cor1": "#3b2416",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 129
     },
     {
@@ -2070,7 +2070,7 @@
       "cor1": "#96614a",
       "cor2": "#3ceaf5",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 147
     },
     {
@@ -2084,7 +2084,7 @@
       "cor1": "#915955",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 149
     },
     {
@@ -2098,7 +2098,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 173
     },
     {
@@ -2112,7 +2112,7 @@
       "cor1": "#2a333c",
       "cor2": "#c27447",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 150
     },
     {
@@ -2126,7 +2126,7 @@
       "cor1": "#9e5733",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 151
     },
     {
@@ -2140,7 +2140,7 @@
       "cor1": "#212327",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 152
     },
     {
@@ -2154,7 +2154,7 @@
       "cor1": "#85705b",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 155
     },
     {
@@ -2168,7 +2168,7 @@
       "cor1": "#c24c19",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 156
     },
     {
@@ -2182,7 +2182,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 157
     },
     {
@@ -2196,7 +2196,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 158
     },
     {
@@ -2210,7 +2210,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 161
     },
     {
@@ -2224,7 +2224,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 163
     },
     {
@@ -2238,7 +2238,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 159
     },
     {
@@ -2252,7 +2252,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 160
     },
     {
@@ -2266,7 +2266,7 @@
       "cor1": "#0f0f11",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 153
     },
     {
@@ -2280,7 +2280,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 164
     },
     {
@@ -2294,7 +2294,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 166
     },
     {
@@ -2308,7 +2308,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 165
     },
     {
@@ -2322,7 +2322,7 @@
       "cor1": "#966850",
       "cor2": "#499453",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 168
     },
     {
@@ -2336,7 +2336,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 170
     },
     {
@@ -2350,7 +2350,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 172
     },
     {
@@ -2364,7 +2364,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 176
     },
     {
@@ -2378,7 +2378,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 177
     },
     {
@@ -2392,7 +2392,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 178
     },
     {
@@ -2406,7 +2406,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 179
     },
     {
@@ -2420,7 +2420,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 169
     },
     {
@@ -2434,7 +2434,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 162
     },
     {
@@ -2448,7 +2448,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 171
     },
     {
@@ -2462,7 +2462,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 180
     },
     {
@@ -2476,7 +2476,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 181
     },
     {
@@ -2490,7 +2490,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 182
     },
     {
@@ -2504,7 +2504,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 184
     },
     {
@@ -2518,7 +2518,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 185
     },
     {
@@ -2532,7 +2532,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 174
     },
     {
@@ -2560,7 +2560,7 @@
       "cor1": "",
       "cor2": "",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 183
     },
     {
@@ -2574,7 +2574,7 @@
       "cor1": "#b4643c",
       "cor2": "#0042b8",
       "categoriaId": "c001",
-      "ativo": true,
+      "ativo": false,
       "ordem": 167
     }
   ]
