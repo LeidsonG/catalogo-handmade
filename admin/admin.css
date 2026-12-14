@@ -180,6 +180,12 @@ html, body {
   min-height: 60px;
 }
 
+/* Descrição do produto: altura automática pelo conteúdo (admin.js). */
+#form-produto textarea[name="descricao"] {
+  resize: none;
+  overflow: hidden;
+}
+
 .form input:focus,
 .form select:focus,
 .form textarea:focus {

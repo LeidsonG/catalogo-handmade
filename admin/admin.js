@@ -961,8 +961,20 @@ new ResizeObserver(() => {
 // com o mesmo nome (ex.: CM-001.png). Era isso que o reload completo garantia.
 let versaoFotos = Date.now();
 
+// A descrição cresce até mostrar o texto inteiro, sem barra de rolagem nem
+// alça de redimensionar. Valor trocado por código (editar, duplicar, limpar)
+// não dispara 'input', por isso essas funções chamam o ajuste diretamente.
+const campoDescricao = formProduto.elements.descricao;
+function ajustarAlturaDescricao() {
+  campoDescricao.style.height = 'auto';
+  // scrollHeight não conta a borda (box-sizing: border-box): +2px das bordas.
+  campoDescricao.style.height = `${campoDescricao.scrollHeight + 2}px`;
+}
+campoDescricao.addEventListener('input', ajustarAlturaDescricao);
+
 function limparForm() {
   formProduto.reset();
+  ajustarAlturaDescricao();
   formProduto.elements.id.value = '';
   formProduto.elements.foto.value = '';
   prefixoAtual = '';
@@ -994,6 +1006,7 @@ function duplicar(id) {
   atualizarPrefixoCodigo(p.categoriaId || '');
   formProduto.elements.nome.value = p.nome || '';
   formProduto.elements.descricao.value = p.descricao || '';
+  ajustarAlturaDescricao();
   formProduto.elements.preco.value = p.preco || '';
   formProduto.elements.nomeCor.value = p.nomeCor || '';
   inputCor1.value = p.cor1 || '#3b2416';
@@ -1026,6 +1039,7 @@ function editar(id) {
   formProduto.elements.codigo.value = codigoNumero;
   formProduto.elements.nome.value = p.nome;
   formProduto.elements.descricao.value = p.descricao;
+  ajustarAlturaDescricao();
   formProduto.elements.preco.value = p.preco;
   formProduto.elements.nomeCor.value = p.nomeCor;
   formProduto.elements.foto.value = p.foto;
