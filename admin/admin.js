@@ -374,6 +374,9 @@ function renderProdutos() {
   grupos.querySelectorAll('[data-excluir]').forEach((el) => {
     el.addEventListener('click', () => excluir(el.dataset.excluir));
   });
+  grupos.querySelectorAll('[data-ampliar]').forEach((el) => {
+    el.addEventListener('click', () => ampliarFoto(el.dataset.ampliar));
+  });
   grupos.querySelectorAll('[data-toggle-ativo]').forEach((el) => {
     el.addEventListener('click', () => alternarAtivo(el.dataset.toggleAtivo));
   });
@@ -395,6 +398,7 @@ function itemHtml(p, arrastavel) {
       ${inativo ? '<span class="item-badge">Inativo</span>' : ''}
       <div class="item-foto">
         ${p.foto ? `<img src="${p.foto}?v=${versaoFotos}" alt="">` : '<span style="color:#aaa;font-size:11px">sem foto</span>'}
+        ${p.foto ? `<button type="button" class="item-lupa" data-ampliar="${p.id}" title="Ver foto grande" aria-label="Ver foto grande">${ICONE_LUPA}</button>` : ''}
       </div>
       <div class="item-codigo">${esc(p.codigo)}</div>
       <div class="item-nome">${esc(p.nome)}</div>
@@ -413,6 +417,30 @@ function itemHtml(p, arrastavel) {
     </li>
   `;
 }
+
+// SVG em vez do emoji 🔍: o emoji muda de desenho (ou nem aparece) conforme
+// a fonte do sistema.
+const ICONE_LUPA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+/* ---------- Foto ampliada (lupa) ---------- */
+
+const dlgFoto = $('#dlg-foto');
+const fotoGrande = $('#foto-grande');
+const fotoLegenda = $('#foto-legenda');
+
+function ampliarFoto(id) {
+  const p = produtos.find((x) => x.id === id);
+  if (!p || !p.foto) return;
+  fotoGrande.src = `${p.foto}?v=${versaoFotos}`;
+  fotoGrande.alt = p.nome || p.codigo;
+  fotoLegenda.innerHTML = `<strong>${esc(p.codigo)}</strong> ${esc(p.nome)}${p.nomeCor ? ` · ${esc(p.nomeCor)}` : ''}`;
+  if (!dlgFoto.open) dlgFoto.showModal();
+}
+
+$('#foto-fechar').addEventListener('click', () => dlgFoto.close());
+// Clique no fundo escurecido (fora do quadro da foto) fecha. O alvo só é o
+// próprio <dialog> nesse caso, porque o conteúdo inteiro está no .dlg-foto-corpo.
+dlgFoto.addEventListener('click', (e) => { if (e.target === dlgFoto) dlgFoto.close(); });
 
 let dragProdId = null;
 

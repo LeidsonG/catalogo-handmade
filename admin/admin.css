@@ -742,6 +742,93 @@ html, body {
   object-fit: contain;
 }
 
+/* ---------- Lupa no centro da foto + foto ampliada ---------- */
+.item-foto { position: relative; }
+
+.item-lupa {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--cor-linha);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--cor-acento);
+  box-shadow: 0 2px 8px rgba(40, 20, 5, 0.25);
+  cursor: zoom-in;
+  opacity: 0; /* aparece só com o mouse sobre o card */
+  transition: opacity 0.15s, transform 0.15s;
+}
+.item:hover .item-lupa,
+.item-lupa:focus-visible { opacity: 1; }
+.item-lupa:hover { transform: translate(-50%, -50%) scale(1.1); }
+/* Tela de toque não tem "passar o mouse": deixa a lupa sempre visível. */
+@media (hover: none) { .item-lupa { opacity: 0.85; } }
+
+.dlg-foto {
+  border: none;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+}
+.dlg-foto::backdrop { background: rgba(20, 10, 3, 0.75); }
+
+.dlg-foto-corpo {
+  position: relative;
+  background: var(--cor-papel);
+  border-radius: 10px;
+  padding: 16px 16px 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Quadro fixo (as fotos são quadradas): não "pula" de tamanho entre fotos. */
+.dlg-foto-corpo img {
+  display: block;
+  width: min(80vh, 88vw, 1080px);
+  height: min(80vh, 88vw, 1080px);
+  object-fit: contain;
+}
+
+.dlg-foto-legenda {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cor-suave);
+  text-align: center;
+}
+.dlg-foto-legenda strong { color: var(--cor-acento); letter-spacing: 1px; margin-right: 4px; }
+
+.dlg-foto-fechar {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--cor-linha);
+  background: var(--cor-papel);
+  color: var(--cor-texto);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.dlg-foto-fechar:hover { background: var(--cor-fundo); }
+
 .item-codigo {
   font-size: 10px;
   letter-spacing: 1.5px;
