@@ -347,7 +347,7 @@ function renderProdutos() {
     // Renumerar só faz sentido com prefixo, com produtos e sem busca/filtro de
     // texto (a renumeração segue a ordem real, não a lista parcial exibida).
     const btnRenumerar = (cat.prefixoCodigo && todosDaCategoria.length && !listaParcial)
-      ? `<button class="botao botao-fantasma grupo-btn-renumerar" data-renumerar-catid="${cat.id}">Renumerar números</button>`
+      ? `<button class="botao botao-fantasma grupo-btn-renumerar" data-renumerar-catid="${cat.id}">Renumerar códigos</button>`
       : '';
     html += `
       <section class="grupo">
@@ -1164,6 +1164,43 @@ async function alternarAtivosGrupo(categoriaId, ativar) {
   renderProdutos();
 }
 
+// Janela de confirmação da renumeração: mostra todos os códigos que mudam e
+// só libera o botão depois de marcar a caixa "conferi a lista" — Enter ou um
+// clique distraído não bastam para uma operação que muda códigos e fotos.
+// Resolve true (confirmou) ou false (Cancelar, Esc ou fechar).
+const dlgRenumerar = $('#dlg-renumerar');
+const renCheck = $('#ren-check');
+const renConfirmar = $('#ren-confirmar');
+
+renCheck.addEventListener('change', () => { renConfirmar.disabled = !renCheck.checked; });
+
+function confirmarRenumeracao(cat, plano) {
+  const mudancas = plano.itens.filter((it) => it.mudou);
+  const n = plano.mudancas;
+  $('#ren-titulo').textContent = `Renumerar códigos — ${cat.nome}`;
+  $('#ren-resumo').innerHTML = `<strong>${n} código${n === 1 ? '' : 's'}</strong> ${n === 1 ? 'vai' : 'vão'} mudar, seguindo a ordem atual dos cards:`;
+  $('#ren-lista').innerHTML = mudancas
+    .map((it) => `<li><span>${esc(it.de)}</span> → <strong>${esc(it.para)}</strong></li>`)
+    .join('');
+  renCheck.checked = false;
+  renConfirmar.disabled = true;
+
+  return new Promise((resolve) => {
+    const confirmar = () => {
+      if (!renCheck.checked) return;
+      resolve(true);
+      dlgRenumerar.close('confirmar');
+    };
+    renConfirmar.addEventListener('click', confirmar);
+    dlgRenumerar.addEventListener('close', () => {
+      renConfirmar.removeEventListener('click', confirmar);
+      resolve(false); // sem efeito se já confirmou
+    }, { once: true });
+    dlgRenumerar.showModal();
+    $('#ren-lista').scrollTop = 0;
+  });
+}
+
 // Renumera os códigos da categoria para ficarem sequenciais e contíguos,
 // seguindo a ordem atual dos cards, e renomeia as fotos junto. Mostra a prévia
 // "de->para" para o usuário confirmar antes de aplicar (operação visível ao
@@ -1191,16 +1228,7 @@ async function renumerarCategoria(categoriaId) {
     return;
   }
 
-  // Lista só o que muda, limitada para o confirm não ficar gigante.
-  const mudancas = plano.itens.filter((it) => it.mudou);
-  const LIMITE = 25;
-  const linhas = mudancas.slice(0, LIMITE).map((it) => `  ${it.de} → ${it.para}`);
-  if (mudancas.length > LIMITE) linhas.push(`  …e mais ${mudancas.length - LIMITE}`);
-  const msg = `Renumerar "${cat.nome}" — ${plano.mudancas} código(s) vão mudar:\n\n`
-    + `${linhas.join('\n')}\n\n`
-    + 'As fotos serão renomeadas junto para casar com o novo código.\n'
-    + 'Tem certeza?';
-  if (!confirm(msg)) return;
+  if (!(await confirmarRenumeracao(cat, plano))) return;
 
   try {
     const resp = await fetch(`/api/categorias/${categoriaId}/renumerar`, { method: 'POST' });
