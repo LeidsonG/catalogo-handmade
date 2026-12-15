@@ -2383,17 +2383,17 @@
     },
     {
       "id": "p00174",
-      "codigo": "CM-122",
+      "codigo": "CM-123",
       "nome": "Balaio Corda",
       "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 69,
       "nomeCor": "Natural Antique Pinhão c/ Borda Preta",
-      "foto": "/uploads/produtos/CM-122.webp",
+      "foto": "/uploads/produtos/CM-123.webp",
       "cor1": "#894d2f",
       "cor2": "#361811",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 176
+      "ordem": 177
     },
     {
       "id": "p00175",
@@ -2439,73 +2439,73 @@
     },
     {
       "id": "p00178",
-      "codigo": "CM-123",
+      "codigo": "CM-124",
       "nome": "Balaio",
       "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 59,
       "nomeCor": "Creme Efeito Bronze c/ Borda Marrom",
-      "foto": "/uploads/produtos/CM-123.webp",
-      "cor1": "#87472c",
-      "cor2": "",
-      "categoriaId": "c001",
-      "ativo": true,
-      "ordem": 177
-    },
-    {
-      "id": "p00179",
-      "codigo": "CM-124",
-      "nome": "Bordado Premium",
-      "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
-      "preco": 59,
-      "nomeCor": "Preto",
       "foto": "/uploads/produtos/CM-124.webp",
-      "cor1": "#1f1e20",
+      "cor1": "#87472c",
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
       "ordem": 178
     },
     {
-      "id": "p00180",
+      "id": "p00179",
       "codigo": "CM-125",
-      "nome": "Balaio c/ Ponteira Floral Despontado",
-      "descricao": "• Despontado\n• Ponteira Floral\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
-      "preco": 99,
+      "nome": "Bordado Premium",
+      "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
+      "preco": 59,
       "nomeCor": "Preto",
       "foto": "/uploads/produtos/CM-125.webp",
-      "cor1": "#312a2d",
+      "cor1": "#1f1e20",
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
       "ordem": 179
     },
     {
+      "id": "p00180",
+      "codigo": "CM-126",
+      "nome": "Balaio c/ Ponteira Floral Despontado",
+      "descricao": "• Despontado\n• Ponteira Floral\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
+      "preco": 99,
+      "nomeCor": "Preto",
+      "foto": "/uploads/produtos/CM-126.webp",
+      "cor1": "#312a2d",
+      "cor2": "",
+      "categoriaId": "c001",
+      "ativo": true,
+      "ordem": 180
+    },
+    {
       "id": "p00181",
-      "codigo": "CM-127",
+      "codigo": "CM-128",
       "nome": "Balaio Corda Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
-      "foto": "/uploads/produtos/CM-127.webp",
+      "foto": "/uploads/produtos/CM-128.webp",
       "cor1": "#19191a",
       "cor2": "#ce9672",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 181
+      "ordem": 182
     },
     {
       "id": "p00182",
-      "codigo": "CM-128",
+      "codigo": "CM-129",
       "nome": "Balaio Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
-      "foto": "/uploads/produtos/CM-128.webp",
+      "foto": "/uploads/produtos/CM-129.webp",
       "cor1": "#130c13",
       "cor2": "#c9876d",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 182
+      "ordem": 183
     },
     {
       "id": "p00183",
@@ -2537,17 +2537,17 @@
     },
     {
       "id": "p00186",
-      "codigo": "CM-126",
+      "codigo": "CM-127",
       "nome": "Balaio Corda Despontado",
       "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 84,
       "nomeCor": "Preto",
-      "foto": "/uploads/produtos/CM-126.webp",
+      "foto": "/uploads/produtos/CM-127.webp",
       "cor1": "#080807",
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 180
+      "ordem": 181
     },
     {
       "id": "p00187",
@@ -2562,6 +2562,20 @@
       "categoriaId": "c001",
       "ativo": true,
       "ordem": 163
+    },
+    {
+      "id": "p00188",
+      "codigo": "CM-122",
+      "nome": "Muladeiro Ilhós 2 Furos",
+      "descricao": "• Ilhós Vazado\n• Entalhe Personalizado\n• Couro Legítimo",
+      "preco": 0,
+      "nomeCor": "Caramelo c/ Creme Efeito Bronze",
+      "foto": "/uploads/produtos/CM-122.webp",
+      "cor1": "#792c1d",
+      "cor2": "",
+      "categoriaId": "c001",
+      "ativo": true,
+      "ordem": 176
     }
   ]
 }
