@@ -2071,7 +2071,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 149
+      "ordem": 148
     },
     {
       "id": "p00151",
@@ -2085,7 +2085,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 173
+      "ordem": 170
     },
     {
       "id": "p00152",
@@ -2099,7 +2099,7 @@
       "cor2": "#c27447",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 150
+      "ordem": 149
     },
     {
       "id": "p00153",
@@ -2113,7 +2113,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 151
+      "ordem": 150
     },
     {
       "id": "p00155",
@@ -2127,7 +2127,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 152
+      "ordem": 151
     },
     {
       "id": "p00156",
@@ -2141,7 +2141,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 155
+      "ordem": 153
     },
     {
       "id": "p00157",
@@ -2155,13 +2155,13 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 156
+      "ordem": 154
     },
     {
       "id": "p00158",
       "codigo": "CM-101",
       "nome": "Floral Preto c/ Borda Caramelo",
-      "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
+      "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
       "foto": "/uploads/produtos/CM-101.webp",
@@ -2169,7 +2169,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 157
+      "ordem": 155
     },
     {
       "id": "p00159",
@@ -2183,7 +2183,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 158
+      "ordem": 156
     },
     {
       "id": "p00160",
@@ -2197,7 +2197,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 161
+      "ordem": 159
     },
     {
       "id": "p00161",
@@ -2211,7 +2211,7 @@
       "cor2": "#019ba7",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 163
+      "ordem": 169
     },
     {
       "id": "p00162",
@@ -2225,7 +2225,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 159
+      "ordem": 157
     },
     {
       "id": "p00163",
@@ -2239,7 +2239,7 @@
       "cor2": "#b88470",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 160
+      "ordem": 158
     },
     {
       "id": "p00164",
@@ -2253,7 +2253,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 153
+      "ordem": 152
     },
     {
       "id": "p00165",
@@ -2267,7 +2267,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 164
+      "ordem": 161
     },
     {
       "id": "p00166",
@@ -2281,7 +2281,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 166
+      "ordem": 162
     },
     {
       "id": "p00167",
@@ -2301,7 +2301,7 @@
       "id": "p00168",
       "codigo": "CM-112",
       "nome": "Bordado Ramos e Cartas",
-      "descricao": "",
+      "descricao": "• Pintura Artesanal\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 85,
       "nomeCor": "Natural Antique Pinhão c/ Borda Preta",
       "foto": "/uploads/produtos/CM-112.webp",
@@ -2309,7 +2309,7 @@
       "cor2": "#499453",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 168
+      "ordem": 164
     },
     {
       "id": "p00169",
@@ -2323,7 +2323,7 @@
       "cor2": "#cf8352",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 170
+      "ordem": 166
     },
     {
       "id": "p00170",
@@ -2337,7 +2337,7 @@
       "cor2": "#c5692e",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 172
+      "ordem": 168
     },
     {
       "id": "p00171",
@@ -2351,7 +2351,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 176
+      "ordem": 173
     },
     {
       "id": "p00172",
@@ -2365,13 +2365,13 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 177
+      "ordem": 174
     },
     {
       "id": "p00173",
       "codigo": "CM-122",
-      "nome": "Muladeiro",
-      "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
+      "nome": "Muladeiro Ilhós 2 Furos",
+      "descricao": "• Ilhós Vazado\n• Couro Legítimo",
       "preco": 65,
       "nomeCor": "Preto",
       "foto": "/uploads/produtos/CM-122.webp",
@@ -2379,7 +2379,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 178
+      "ordem": 175
     },
     {
       "id": "p00174",
@@ -2393,7 +2393,7 @@
       "cor2": "#361811",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 179
+      "ordem": 176
     },
     {
       "id": "p00175",
@@ -2407,7 +2407,7 @@
       "cor2": "#194b55",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 169
+      "ordem": 165
     },
     {
       "id": "p00176",
@@ -2421,7 +2421,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 162
+      "ordem": 160
     },
     {
       "id": "p00177",
@@ -2435,7 +2435,7 @@
       "cor2": "#be5f2a",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 171
+      "ordem": 167
     },
     {
       "id": "p00178",
@@ -2449,7 +2449,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 180
+      "ordem": 177
     },
     {
       "id": "p00179",
@@ -2463,7 +2463,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 181
+      "ordem": 178
     },
     {
       "id": "p00180",
@@ -2477,7 +2477,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 182
+      "ordem": 179
     },
     {
       "id": "p00181",
@@ -2491,7 +2491,7 @@
       "cor2": "#ce9672",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 184
+      "ordem": 181
     },
     {
       "id": "p00182",
@@ -2505,7 +2505,7 @@
       "cor2": "#c9876d",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 185
+      "ordem": 182
     },
     {
       "id": "p00183",
@@ -2519,7 +2519,7 @@
       "cor2": "#b77a51",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 174
+      "ordem": 171
     },
     {
       "id": "p00184",
@@ -2533,7 +2533,7 @@
       "cor2": "#8d4d32",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 175
+      "ordem": 172
     },
     {
       "id": "p00186",
@@ -2547,7 +2547,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 183
+      "ordem": 180
     },
     {
       "id": "p00187",
@@ -2561,7 +2561,7 @@
       "cor2": "#0042b8",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 167
+      "ordem": 163
     }
   ]
 }
