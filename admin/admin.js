@@ -304,7 +304,10 @@ async function excluirCategoria(id) {
 /* ---------- Produtos ---------- */
 
 function renderProdutos() {
-  const q = filtroTexto.trim().toLowerCase();
+  // Vírgula (ou ponto e vírgula) separa várias buscas: "CM-037, CM-101" mostra
+  // os dois cintos. Basta o produto bater com um dos termos.
+  const termos = filtroTexto.toLowerCase().split(/[,;]/).map((t) => t.trim()).filter(Boolean);
+  const q = termos.join(', ');
 
   const porCategoria = new Map(categorias.map((c) => [c.id, []]));
   const semCategoria = [];
@@ -319,7 +322,7 @@ function renderProdutos() {
   const mostrarSemCategoria = !filtroCategoria && semCategoria.length;
 
   const passaFiltros = (p) =>
-    (!q || p.nome.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q))
+    (!q || termos.some((t) => p.nome.toLowerCase().includes(t) || p.codigo.toLowerCase().includes(t)))
     && (!filtroPendentes || pendencias(p).length > 0);
 
   const totalPendentes = produtos.filter((p) => pendencias(p).length > 0).length;

@@ -81,6 +81,11 @@ Abra http://localhost:3000/admin no navegador.
    e fica salvo em [output/](output/) com o nome
    `catalogo-<categoria>-layout<N>-<timestamp>.pdf`.
 
+### Buscar vários cintos de uma vez
+
+Na busca da lista, separe nomes ou códigos por vírgula: `CM-037, CM-101, CM-102`
+mostra só esses três.
+
 ### Trocar o número de um cinto
 
 Ao salvar um cinto com outro código, ele vai sozinho para o lugar do número novo
