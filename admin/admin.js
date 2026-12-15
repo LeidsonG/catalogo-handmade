@@ -181,8 +181,8 @@ function popularSelectsCategoria() {
   // (ex.: depois de salvar ou de sincronizar sem recarregar a página).
   const valorProdutoAtual = selectCategoriaProduto.value;
   selectCategoriaProduto.innerHTML = categorias.length
-    ? `<option value="">- selecione -</option>${opcoesProduto}`
-    : '<option value="">- crie uma categoria antes -</option>';
+    ? `<option value="">SELECIONE</option>${opcoesProduto}`
+    : '<option value="">CRIE UMA CATEGORIA PRIMEIRO</option>';
   if (categorias.find((c) => c.id === valorProdutoAtual)) selectCategoriaProduto.value = valorProdutoAtual;
 
   const contagem = new Map();
