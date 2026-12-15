@@ -800,20 +800,6 @@
       "ordem": 56
     },
     {
-      "id": "p00060",
-      "codigo": "CM-025",
-      "nome": "Balaiado Country",
-      "descricao": "• Pintura Artesanal \n• Entalhe Personalizado Premium\n• Couro Legítimo",
-      "preco": 65,
-      "nomeCor": "Natural Antique Pinhão",
-      "foto": "/uploads/produtos/CM-025.png",
-      "cor1": "#a27e6c",
-      "cor2": "#131217",
-      "categoriaId": "c001",
-      "ativo": true,
-      "ordem": 57
-    },
-    {
       "id": "p00054",
       "codigo": "CM-026",
       "nome": "El Paso",
