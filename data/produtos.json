@@ -2285,7 +2285,7 @@
     },
     {
       "id": "p00167",
-      "codigo": "CM-109",
+      "codigo": "CM-025",
       "nome": "Muladeiro Bordado",
       "descricao": "• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 68,
@@ -2295,7 +2295,7 @@
       "cor2": "",
       "categoriaId": "c001",
       "ativo": true,
-      "ordem": 165
+      "ordem": 57
     },
     {
       "id": "p00168",
