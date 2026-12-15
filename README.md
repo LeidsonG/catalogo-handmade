@@ -81,6 +81,13 @@ Abra http://localhost:3000/admin no navegador.
    e fica salvo em [output/](output/) com o nome
    `catalogo-<categoria>-layout<N>-<timestamp>.pdf`.
 
+### Trocar o número de um cinto
+
+Ao salvar um cinto com outro código, ele vai sozinho para o lugar do número novo
+na lista e no PDF. Ex.: excluiu o `CM-025` e trocou o `CM-109` para `CM-025`? Ele
+aparece logo depois do `CM-024`. Vale também para um cinto novo cadastrado com um
+número que estava vago. Editar sem mudar o código não altera a posição.
+
 ### Atualizar preços
 
 Abra o admin, clique **Editar** no produto, mude o preço, salve, regere o PDF.
@@ -206,6 +213,7 @@ catalogo-handmade/
 │   ├── github.js              Cliente mínimo da API do GitHub
 │   ├── atualizacao.js         Atualização do código no app .exe
 │   ├── ids.js                 IDs e códigos sequenciais + validação de duplicata
+│   ├── ordem.js               Encaixa o produto na posição do código
 │   ├── render.js              HTML do PDF (intro + páginas de produto)
 │   └── validacao.js           Whitelists de campos editáveis
 ├── routes/

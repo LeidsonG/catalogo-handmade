@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { readData, writeData, readCategorias, comLock, DADOS } = require('../lib/dados');
 const { gerarProximoId, encontrarConflitoCodigo, proximoCodigoCategoria } = require('../lib/ids');
+const { encaixarPorCodigo } = require('../lib/ordem');
 const { CAMPOS_PRODUTO, pick } = require('../lib/validacao');
 
 const router = express.Router();
@@ -51,9 +52,10 @@ router.post('/', (req, res) => comLock(() => {
     cor2: req.body.cor2 || '',
     categoriaId,
     ativo: req.body.ativo !== false,
-    ordem: data.produtos.length,
+    ordem: 0,
   };
   data.produtos.push(novo);
+  encaixarPorCodigo(data.produtos, novo, categoria.prefixoCodigo);
   writeData(data);
   res.json(novo);
 }));
@@ -82,9 +84,17 @@ router.put('/:id', (req, res) => comLock(() => {
   }
   if ('preco' in updates) updates.preco = Number(updates.preco) || 0;
   if ('ativo' in updates) updates.ativo = updates.ativo !== false;
-  data.produtos[idx] = { ...data.produtos[idx], ...updates, id: req.params.id };
+  const antes = data.produtos[idx];
+  const depois = { ...antes, ...updates, id: req.params.id };
+  data.produtos[idx] = depois;
+  // Número ou categoria nova: o cinto vai para o lugar do número dele. Sem essa
+  // mudança a posição fica como está, inclusive a arrastada à mão.
+  if (depois.codigo !== antes.codigo || depois.categoriaId !== antes.categoriaId) {
+    const categoria = cats.find((c) => c.id === depois.categoriaId);
+    encaixarPorCodigo(data.produtos, depois, categoria?.prefixoCodigo);
+  }
   writeData(data);
-  res.json(data.produtos[idx]);
+  res.json(depois);
 }));
 
 router.delete('/:id', (req, res) => comLock(() => {

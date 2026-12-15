@@ -51,6 +51,7 @@ O núcleo reutilizável. Cada arquivo tem uma responsabilidade:
 | `dados.js`     | Lê/escreve os JSONs de `data/`. Faz **backup** (`.bak`) antes de cada escrita e usa um **mutex** (`comLock`) para serializar operações concorrentes e evitar corrupção. Exporta `ROOT` (raiz do projeto). |
 | `auth.js`      | Autenticação HTTP Basic com hash **bcrypt**. Cria `data/auth.json` no 1º start. Gera o **token interno** que o Puppeteer usa para renderizar sem precisar de senha. |
 | `ids.js`       | Gera IDs sequenciais (`p00001`, `c001`), o próximo código por prefixo de categoria (`CM-001`) e detecta código duplicado. |
+| `ordem.js`     | Encaixa um produto na posição do número dele dentro da categoria (campo `ordem`), ao cadastrar ou ao trocar o código. |
 | `render.js`    | Monta o **HTML do PDF** (intro + páginas de produto) a partir dos templates. A flag `semPreco` decide se a linha de preço aparece. |
 | `validacao.js` | Whitelists de campos editáveis por entidade (evita que o cliente grave campos arbitrários). |
 

@@ -801,18 +801,27 @@ formProduto.addEventListener('submit', async (e) => {
   if (resposta.ok) {
     // Sem reload: a lista é re-renderizada no lugar e a rolagem fica onde está.
     // Num cadastro novo mantém a categoria e já sugere o próximo código, para
-    // cadastrar vários em sequência; numa edição volta para onde estava o card.
+    // cadastrar vários em sequência; numa edição volta para onde estava o card
+    // (ou vai até o lugar novo, se o número mudou).
     mostrarToast(id ? 'Produto atualizado' : 'Produto cadastrado', 'sucesso');
     const salvo = await resposta.json().catch(() => null);
     const trocouFoto = fotoEnviadaNoForm;
+    let mudouDeLugar = false;
     limparForm();
     if (salvo && salvo.id) {
       // Atualiza só este cinto, com o registro exatamente como o servidor
       // gravou. As outras fotos mantêm o mesmo endereço e saem do cache, sem
       // piscar; só a deste ganha carimbo novo, e só se a foto foi trocada.
       const idx = produtos.findIndex((p) => p.id === salvo.id);
+      mudouDeLugar = idx >= 0 && produtos[idx].ordem !== salvo.ordem;
       if (idx >= 0) produtos[idx] = salvo;
       else produtos.push(salvo);
+      // Ao encaixar o cinto no lugar do número dele, o servidor pode ter
+      // empurrado os vizinhos: busca a posição atual de todos.
+      if (mudouDeLugar || idx < 0) {
+        const lista = await fetch('/api/produtos').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (lista) produtos = lista;
+      }
       // Cinto existente já ganhou carimbo no envio da foto; aqui só o novo.
       if (trocouFoto && !id) versaoFotoProduto.set(salvo.id, Date.now());
       popularSelectsCategoria(); // contadores por categoria (cadastro novo)
@@ -824,7 +833,10 @@ formProduto.addEventListener('submit', async (e) => {
       await carregar();
     }
     if (id) {
-      if (scrollAntesDeEditar !== null) window.scrollTo({ top: scrollAntesDeEditar, behavior: 'smooth' });
+      // Mudou de número: mostra o card no lugar novo em vez de voltar ao antigo.
+      const card = mudouDeLugar && grupos.querySelector(`.item[data-produto-id="${id}"]`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else if (scrollAntesDeEditar !== null) window.scrollTo({ top: scrollAntesDeEditar, behavior: 'smooth' });
     } else {
       selectCategoriaProduto.value = categoriaId;
       atualizarPrefixoCodigo(categoriaId);
