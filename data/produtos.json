@@ -956,7 +956,7 @@
     {
       "id": "p00066",
       "codigo": "CM-037",
-      "nome": "Floral Bordado e Charroa c/ Margarida",
+      "nome": "Floral Charroa c/ Margarida Despontado",
       "descricao": "• Despontado\n• Margarida Cruz\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 75,
       "nomeCor": "Natural Antique Pinhão",
@@ -2076,7 +2076,7 @@
     {
       "id": "p00151",
       "codigo": "CM-116",
-      "nome": "Floral Bordado",
+      "nome": "Floral Bordado Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Efeito Riscado",
@@ -2160,7 +2160,7 @@
     {
       "id": "p00158",
       "codigo": "CM-101",
-      "nome": "Floral Preto c/ Borda Caramelo",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
@@ -2174,7 +2174,7 @@
     {
       "id": "p00159",
       "codigo": "CM-102",
-      "nome": "Floral Black",
+      "nome": "Floral Black Despontado",
       "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 84,
       "nomeCor": "Preto",
@@ -2188,7 +2188,7 @@
     {
       "id": "p00160",
       "codigo": "CM-105",
-      "nome": "Social Modern",
+      "nome": "Social Modern Despontado",
       "descricao": "• Despontado\n• Ponteira Balaiada\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 94,
       "nomeCor": "Preto",
@@ -2202,7 +2202,7 @@
     {
       "id": "p00161",
       "codigo": "CM-115",
-      "nome": "Floral",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Caramelo c/ Creme Efeito Bronze e Borda Azul Turquesa",
@@ -2216,7 +2216,7 @@
     {
       "id": "p00162",
       "codigo": "CM-103",
-      "nome": "Floral",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 84,
       "nomeCor": "Caramelo c/ Creme Efeito Bronze",
@@ -2230,7 +2230,7 @@
     {
       "id": "p00163",
       "codigo": "CM-104",
-      "nome": "Floral",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
@@ -2314,7 +2314,7 @@
     {
       "id": "p00169",
       "codigo": "CM-112",
-      "nome": "Floral",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Costura Dupla\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 95,
       "nomeCor": "Natural Antique Pinhão c/ Borda Preta",
@@ -2328,7 +2328,7 @@
     {
       "id": "p00170",
       "codigo": "CM-114",
-      "nome": "Floral Borda Turquesa",
+      "nome": "Floral Borda Turquesa Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Costura Dupla\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 95,
       "nomeCor": "Natural Antique Pinhão c/ Borda Turquesa",
@@ -2398,7 +2398,7 @@
     {
       "id": "p00175",
       "codigo": "CM-111",
-      "nome": "Floral Turquesa",
+      "nome": "Floral Turquesa Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Azul Turquesa e Borda Preta",
@@ -2426,7 +2426,7 @@
     {
       "id": "p00177",
       "codigo": "CM-113",
-      "nome": "Floral c/ Cabeça de Mula",
+      "nome": "Floral c/ Cabeça de Mula Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Natural Antique Pinhão c/ Borda Preta",
@@ -2468,7 +2468,7 @@
     {
       "id": "p00180",
       "codigo": "CM-125",
-      "nome": "Balaio c/ Ponteira Floral",
+      "nome": "Balaio c/ Ponteira Floral Despontado",
       "descricao": "• Despontado\n• Ponteira Floral\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 99,
       "nomeCor": "Preto",
@@ -2482,7 +2482,7 @@
     {
       "id": "p00181",
       "codigo": "CM-127",
-      "nome": "Balaio Corda",
+      "nome": "Balaio Corda Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
@@ -2496,7 +2496,7 @@
     {
       "id": "p00182",
       "codigo": "CM-128",
-      "nome": "Balaio",
+      "nome": "Balaio Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Fivela Top\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Preto c/ Borda Caramelo",
@@ -2510,7 +2510,7 @@
     {
       "id": "p00183",
       "codigo": "CM-117",
-      "nome": "Floral",
+      "nome": "Floral Despontado",
       "descricao": "• Despontado\n• Pintura Artesanal\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 89,
       "nomeCor": "Natural c/ Creme Efeito Preto e Borda Preta",
@@ -2524,7 +2524,7 @@
     {
       "id": "p00184",
       "codigo": "CM-118",
-      "nome": "Balaião c/ Ponteira Floral",
+      "nome": "Balaião c/ Ponteira Floral Despontado",
       "descricao": "• Despontado\n• Ponteira Floral\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 99,
       "nomeCor": "Creme Efeito Pinhão c/ Borda Preta",
@@ -2538,7 +2538,7 @@
     {
       "id": "p00186",
       "codigo": "CM-126",
-      "nome": "Balaio Corda",
+      "nome": "Balaio Corda Despontado",
       "descricao": "• Despontado\n• Entalhe Personalizado\n• Couro Legítimo",
       "preco": 84,
       "nomeCor": "Preto",
