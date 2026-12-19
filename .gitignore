@@ -18,14 +18,10 @@ data/
 # Sistema e editores
 .DS_Store
 *.log
-.venv/
-__pycache__/
 
 # Claude Code
 .claude/
 CLAUDE.md
 
-# Pastas locais de trabalho
-fotos-originais/
 # Metadado do Windows/WSL
 *:Zone.Identifier

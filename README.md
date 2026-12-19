@@ -28,14 +28,12 @@ preço mudar.
   (pequeno)
 - **Fontes country/western** (Rye + Work Sans) servidas localmente, geração
   de PDF funciona offline
-- **Script Python** para remover fundo das fotos em lote (`rembg`)
 - **IDs sequenciais e legíveis** (`p00001`, `c001`) - arquivos de imagem
   nomeados pelo código do produto (`CM-001.png`)
 
 ## Pré-requisitos
 
 - **Node.js 18+** (recomendado 19+)
-- **Python 3.10+** (opcional - só para remover fundo das fotos em lote)
 
 ## Instalação
 
@@ -43,12 +41,6 @@ preço mudar.
 git clone https://github.com/LeidsonG/catalogo-handmade.git
 cd catalogo-handmade
 npm install
-```
-
-Opcional, para o script de remoção de fundo:
-
-```bash
-pip install -r scripts/requirements.txt
 ```
 
 ## Como usar
@@ -63,20 +55,14 @@ Abra http://localhost:3000/admin no navegador.
 
 1. **Logo da marca** - coloque `logo.svg` (ou `.png`) na pasta [assets/](assets/).
    Veja [assets/README.md](assets/README.md).
-2. **Preparar fotos** (opcional, em lote) - jogue as fotos originais com
-   fundo em [fotos-originais/](fotos-originais/) e rode:
-   ```bash
-   python scripts/remove-bg.py
-   ```
-   Isso gera os PNGs sem fundo em `uploads/produtos/sem-fundo/`.
-3. **Criar categorias** - no admin, defina cada categoria (ex: "Cintos
+2. **Criar categorias** - no admin, defina cada categoria (ex: "Cintos
    infantis masculino") e o **prefixo** (ex: `CM`).
-4. **Cadastrar produtos** - para cada cinto, escolha a categoria (o código
+3. **Cadastrar produtos** - para cada cinto, escolha a categoria (o código
    é preenchido automático: `CM-001`, `CM-002`...), preencha nome, preço,
    descrição e cor, faça upload da foto e do recorte de cor.
-5. **Editar a introdução** - bloco de Introdução no admin (marca, subtítulo,
+4. **Editar a introdução** - bloco de Introdução no admin (marca, subtítulo,
    texto, ano, Instagram, WhatsApp).
-6. **Gerar PDF** - no topo do admin, escolha a categoria e clique em
+5. **Gerar PDF** - no topo do admin, escolha a categoria e clique em
    "PDF Catálogo" (com preço) ou "PDF sem preço". O PDF abre numa aba nova
    e fica salvo em [output/](output/) com o nome
    `catalogo-<categoria>-layout<N>-<timestamp>.pdf`.
@@ -248,12 +234,9 @@ catalogo-handmade/
 │   ├── produtos/              Fotos dos cintos (PNG/WebP sem fundo)
 │   └── background/            Fundo da página de introdução por categoria
 ├── scripts/
-│   ├── remove-bg.py           Remoção de fundo em lote (rembg)
 │   ├── migrar-ids.js          Migração one-shot de IDs/arquivos
 │   ├── baixar-fontes.js       Baixa Work Sans + Rye localmente
-│   ├── build-exe.js           Gera o zip com o .exe para Windows
-│   └── requirements.txt
-├── fotos-originais/           Fotos com fundo (entrada do remove-bg.py)
+│   └── build-exe.js           Gera o zip com o .exe para Windows
 └── output/                    PDFs gerados
 ```
 

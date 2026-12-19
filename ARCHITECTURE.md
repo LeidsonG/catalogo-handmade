@@ -106,7 +106,6 @@ Imagens servidas em `/uploads/...`. Nomeadas pelo código do produto.
 | Subpasta | Conteúdo |
 |---|---|
 | `produtos/`            | Fotos dos cintos (PNG sem fundo). |
-| `produtos/sem-fundo/`  | Saída em lote do `scripts/remove-bg.py` (acervo de trabalho). |
 | `cores/`               | Recortes de textura usados no círculo de cor. |
 
 ### `assets/` - recursos da marca
@@ -118,10 +117,8 @@ Rodados à mão, não fazem parte do servidor.
 
 | Arquivo | O que faz |
 |---|---|
-| `remove-bg.py`     | Remove o fundo das fotos em lote (`rembg`). Requer Python. |
 | `baixar-fontes.js` | Baixa as fontes do Google Fonts para `assets/fonts/`. |
 | `migrar-ids.js`    | Migração one-shot de IDs antigos para o formato sequencial. |
-| `requirements.txt` | Dependências Python do `remove-bg.py`. |
 
 ### `output/` - PDFs gerados
 Destino dos PDFs (`catalogo-<categoria>-layout<N>-<timestamp>.pdf`). Servido em

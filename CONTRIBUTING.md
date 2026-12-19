@@ -9,7 +9,6 @@ o [README.md](README.md).
 ## 1. Pré-requisitos
 
 - **Node.js 18+** (recomendado 20+)
-- **Python 3.10+** - opcional, só para o script que remove fundo das fotos
 - Dependências de sistema do **Chromium** (o Puppeteer usa um Chrome headless
   para gerar o PDF). Em Debian/Ubuntu/WSL, se a geração de PDF falhar com erro
   tipo `libnss3.so: cannot open shared object file`, instale:
@@ -62,7 +61,7 @@ Resumo (detalhe completo no [README.md](README.md#estrutura-de-pastas)):
 | `data/`      | "Banco de dados" em JSON (produtos, categorias, intro, auth) |
 | `uploads/`   | Imagens enviadas pelo usuário (fotos e texturas de cor) |
 | `assets/`    | Logo da marca e fontes locais |
-| `scripts/`   | Utilitários one-shot (remover fundo, baixar fontes, migrar ids) |
+| `scripts/`   | Utilitários one-shot (baixar fontes, migrar ids) |
 | `output/`    | PDFs gerados (gitignorados) |
 
 **Regra de ouro:** `routes/` cuida de HTTP (validar request, responder status);
@@ -139,7 +138,7 @@ docs: refletir PDFs com/sem preco e estrutura atual do projeto
 Já coberto pelo `.gitignore`, mas atenção:
 
 - `data/auth.json` (credenciais), `.env`, qualquer segredo
-- `node_modules/`, `.venv/`, `__pycache__/`
+- `node_modules/`
 - `output/*.pdf` (PDFs gerados), `data/*.bak`
 - Imagens de trabalho temporárias
 
